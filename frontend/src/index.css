@@ -135,30 +135,29 @@
 
 /* Journal cover */
 .book {
+  position: relative;
   width: 105mm;
   height: 148mm;
-  position: relative;
   text-align: center;
 }
 .book-cover {
   position: absolute;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
   transform-origin: 0 50%;
   -webkit-transform-origin: 0 50%;
-  background: #522b14;
-  background-size: cover;
-  border-radius: 3px;
+  z-index: 1;
+  transition: all 0.5s ease-in-out;
+  -webkit-transition: all 0.5s ease-in-out;
   box-shadow:
     inset 4px 1px 3px #ffffff60,
     inset 0 -1px 2px #00000080;
-  transition: all 0.5s ease-in-out;
-  -webkit-transition: all 0.5s ease-in-out;
+  border-radius: 3px;
+  background: #522b14;
+  background-size: cover;
+  width: 100%;
+  height: 100%;
 }
 .effect {
-  width: 20px;
-  height: 100%;
+  transition: all 0.5s ease;
   margin-left: 10px;
   border-left: 2px solid #00000010;
   background-image: linear-gradient(
@@ -166,23 +165,24 @@
     rgba(255, 255, 255, 0.2) 0%,
     rgba(255, 255, 255, 0) 100%
   );
-  transition: all 0.5s ease;
+  width: 20px;
+  height: 100%;
 }
 .light-effect {
-  width: 90%;
-  height: 100%;
   position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0.1;
+  transition: all 0.5s ease;
+  -webkit-transition: all 0.5s ease;
   border-radius: 3px;
   background-image: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
     rgba(255, 255, 255, 0.2) 100%
   );
-  top: 0;
-  right: 0;
-  opacity: 0.1;
-  transition: all 0.5s ease;
-  -webkit-transition: all 0.5s ease;
+  width: 90%;
+  height: 100%;
 }
 .book:hover {
   cursor: pointer;
@@ -207,13 +207,8 @@
   width: 70%;
 }
 .book-inside {
-  width: calc(100% - 2px);
-  height: 96%;
   position: relative;
   top: 2%;
-  border: 1px solid grey;
-  border-radius: 3px;
-  background: white;
   box-shadow:
     10px 40px 40px -10px #00000030,
     inset -2px 0 0 grey,
@@ -224,23 +219,87 @@
     inset -7px 0 0 #dbdbdb,
     inset -8px 0 0 white,
     inset -9px 0 0 #dbdbdb;
+  border: 1px solid grey;
+  border-radius: 3px;
+  background: white;
+  width: calc(100% - 2px);
+  height: 96%;
 }
 .title {
-  font-size: 22px;
-  width: 100%;
-  color: #333;
-  text-align: center;
+  display: flex;
   position: absolute;
   top: -30px;
-  height: 1px;
-  display: flex;
   align-items: flex-end;
   opacity: 0;
   transition: all 1s ease-in-out;
   -webkit-transition: all 1s ease-in-out;
+  width: 100%;
+  height: 1px;
+  color: #333;
+  font-size: 22px;
+  text-align: center;
 }
 .title p {
-  width: 100%;
   margin: 0;
+  width: 100%;
   line-height: 1.3;
+}
+
+/* Journal pages */
+/* Journal header */
+.journal-header {
+  background-image: url("https://www.memonotepad.com/img/paperfibers.png");
+  background-size:
+    100% 29px,
+    10% 29px;
+  background-position-y: 15px;
+  width: 148mm;
+  height: 15mm;
+}
+.headers {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-left: 1cm;
+  border-left: 2px solid rgba(161, 76, 70, 0.45);
+  padding: 0 2mm;
+  width: 138mm;
+  height: 15mm;
+}
+.headers #title {
+  outline: none;
+  font-weight: bold;
+  font-size: 18px;
+}
+.headers #date {
+  outline: none;
+}
+
+/* Journal body */
+.journal-body {
+  background-image:
+    linear-gradient(rgba(53, 85, 131, 0.5) 0%, hsla(0, 0%, 100%, 0) 10%),
+    url("https://www.memonotepad.com/img/paperfibers.png");
+  background-size:
+    100% 29px,
+    10% 29px;
+  background-position-y: 29px;
+  width: 148mm;
+  height: 200mm;
+}
+.body-editor {
+  margin-left: 1cm;
+  border-left: 2px solid rgba(161, 76, 70, 0.45);
+  padding: 8px 2mm;
+  width: 139mm;
+  height: 200mm;
+  font-size: 16px;
+  line-height: 29px;
+}
+.body-editor > .ProseMirror {
+  width: 134mm;
+  height: 200mm;
+}
+.body-editor > .ProseMirror-focused {
+  outline: none;
 }

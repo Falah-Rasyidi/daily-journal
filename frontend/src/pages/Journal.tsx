@@ -1,8 +1,26 @@
+import { useEditor, EditorContent } from "@tiptap/react"
+import StarterKit from "@tiptap/starter-kit"
+
 export default function Journal() {
+  const bodyEditor = useEditor({
+    extensions: [StarterKit],
+  })
+
   return (
     <>
-      <div className="flex h-screen items-center justify-center">
-        <div className="h-[210mm] w-[148mm] bg-amber-300"></div>
+      <div className="flex h-screen flex-col items-center justify-center">
+        <div className="journal-header">
+          <div className="headers">
+            <input type="text" id="title" placeholder="Entry title" />
+            <input type="date" id="date" />
+          </div>
+        </div>
+        <div className="journal-body">
+          <EditorContent
+            editor={bodyEditor}
+            className="body-editor font-[PT_Serif]"
+          />
+        </div>
       </div>
     </>
   )
