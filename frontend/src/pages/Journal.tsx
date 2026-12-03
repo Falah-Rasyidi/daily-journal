@@ -22,9 +22,9 @@ export default function Journal() {
 
   return (
     <>
-      <div className="flex h-screen items-center justify-center gap-3">
+      <div className="flex h-screen items-center justify-center gap-3 bg-[url('assets/table.jpg')] bg-cover">
         <Tabs className="flex items-center" orientation="vertical">
-          <div className="h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2">
+          <div className="h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2 drop-shadow-xl">
             <TabsList className="w-full">
               {pages.map((page, index) => (
                 <TabsTrigger value={index}>{page}</TabsTrigger>
@@ -32,24 +32,30 @@ export default function Journal() {
               <Button variant="outline">+</Button>
             </TabsList>
           </div>
-          {pages.map((page, index) => (
+          {pages.map((_, index) => (
             <TabsContent value={index}>
               <div className="flex items-center gap-3">
-                <div className="flex flex-col">
-                  <div className="journal-header">
-                    <div className="headers">
-                      <input type="text" id="title" placeholder="Entry title" />
-                      <input type="date" id="date" />
+                <div className="h-auto w-auto rounded-sm bg-[url('https://images.unsplash.com/photo-1653299832314-5d3dc1e5a83c?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')] p-3 drop-shadow-xl/80">
+                  <div className="flex flex-col">
+                    <div className="journal-header">
+                      <div className="headers">
+                        <input
+                          type="text"
+                          id="title"
+                          placeholder="Entry title"
+                        />
+                        <input type="date" id="date" />
+                      </div>
+                    </div>
+                    <div className="journal-body flex gap-3">
+                      <EditorContent
+                        editor={bodyEditor}
+                        className="body-editor font-[PT_Serif]"
+                      />
                     </div>
                   </div>
-                  <div className="journal-body flex gap-3">
-                    <EditorContent
-                      editor={bodyEditor}
-                      className="body-editor font-[PT_Serif]"
-                    />
-                  </div>
                 </div>
-                <div className="h-[15cm] w-[6cm] rounded-r-md bg-white p-2">
+                <div className="h-[15cm] w-[6cm] rounded-r-md bg-white p-2 drop-shadow-xl">
                   <Field orientation="vertical">
                     {Array.from({ length: lists[index] }, (_, __) => (
                       <Field orientation="horizontal">
