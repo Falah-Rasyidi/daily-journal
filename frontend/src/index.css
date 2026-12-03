@@ -268,7 +268,7 @@
 }
 .headers #title {
   outline: none;
-  font-weight: bold;
+  /* font-weight: bold; */
   font-size: 18px;
 }
 .headers #date {
