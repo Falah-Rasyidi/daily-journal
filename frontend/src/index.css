@@ -248,7 +248,7 @@
 /* Journal pages */
 /* Journal header */
 .journal-header {
-  background-image: url("https://www.memonotepad.com/img/paperfibers.png");
+  background-color: #fcfaed;
   background-size:
     100% 29px,
     10% 29px;
@@ -277,9 +277,11 @@
 
 /* Journal body */
 .journal-body {
-  background-image:
-    linear-gradient(rgba(53, 85, 131, 0.5) 0%, hsla(0, 0%, 100%, 0) 10%),
-    url("https://www.memonotepad.com/img/paperfibers.png");
+  background-color: #fcfaed;
+  background-image: linear-gradient(
+    rgba(53, 85, 131, 0.5) 0%,
+    hsla(0, 0%, 100%, 0) 10%
+  );
   background-size:
     100% 29px,
     10% 29px;
