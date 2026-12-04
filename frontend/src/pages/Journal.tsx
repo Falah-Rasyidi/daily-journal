@@ -18,7 +18,11 @@ interface JournalPage {
   // Checklist
   checklist: ListItem[]
 }
-
+interface JournalPageDto {
+  title: string
+  date: string
+  body: string
+}
 interface ListItem {
   pageId: string
   checked: boolean
@@ -103,8 +107,23 @@ export default function Journal() {
   // Destroy editors when component unmounts
   useEffect(() => {
     return () => {
-      pagesRef.current.forEach((page) => {
-        page.editor.destroy()
+      pagesRef.current.forEach(async (page) => {
+        const payload: JournalPageDto = {
+          title: page.title,
+          date: page.date,
+          body: page.editor.getText(),
+        }
+
+        const response = await fetch("http://localhost:5219/journalpage", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        })
+
+        const json = await response.json()
+        console.log(json)
       })
     }
   }, [])

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using backend.Dtos;
+using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Controllers
 {
@@ -6,8 +7,14 @@ namespace backend.Controllers
     [Route("[controller]")]
     public class JournalPageController : ControllerBase
     {
-        public void Save()
+        [HttpPost]
+        public ActionResult Save(JournalPageDto journalPageDto)
         {
+            Console.WriteLine(journalPageDto.Date);
+            Console.WriteLine(journalPageDto.Title);
+            Console.WriteLine(journalPageDto.Body);
+
+            return Ok();
         }
     }
 }
