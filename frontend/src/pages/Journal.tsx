@@ -2,35 +2,34 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { EditorContent, Editor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import { useEffect, useRef, useState } from "react"
 
 interface JournalPage {
+  // Page
   id: string
   title: string
   date: string
   editor: Editor
-}
-interface JournalPageProps {
-  editor: Editor
+
+  // Checklist
+  checklist: ListItem[]
 }
 
-function JournalPage({ editor }: JournalPageProps) {
-  return (
-    <div className="journal-body flex gap-3">
-      <EditorContent editor={editor} className="body-editor font-[PT_Serif]" />
-    </div>
-  )
+interface ListItem {
+  pageId: string
+  checked: boolean
+  text: string
 }
 
 export default function Journal() {
+  // Journal pages
   const [pages, setPages] = useState<JournalPage[]>([])
   const pagesRef = useRef<JournalPage[]>(pages)
   pagesRef.current = pages
-
-  const lists: number[] = []
 
   function createJournalPage() {
     const newPage: JournalPage = {
@@ -40,11 +39,68 @@ export default function Journal() {
       editor: new Editor({
         extensions: [StarterKit],
       }),
+
+      checklist: [],
     }
 
     setPages((prev) => [...prev, newPage])
   }
 
+  function createListItem(pageId: string) {
+    const newListItem: ListItem = {
+      pageId: pageId,
+      checked: false,
+      text: "",
+    }
+
+    setPages((prev) =>
+      prev.map((page) =>
+        page.id === pageId
+          ? { ...page, checklist: [...page.checklist, newListItem] }
+          : page
+      )
+    )
+  }
+
+  // Updating either the checkbox or item text
+  function updateListItemCheckbox(
+    pageIndex: number,
+    itemIndex: number,
+    e: boolean
+  ) {
+    setPages((currentPages) =>
+      currentPages.map((page, index) => {
+        if (index !== pageIndex) return page
+
+        return {
+          ...page,
+          checklist: page.checklist.map((item, index) =>
+            index === itemIndex ? { ...item, checked: e } : item
+          ),
+        }
+      })
+    )
+  }
+  function updateListItemText(
+    pageIndex: number,
+    itemIndex: number,
+    e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
+  ) {
+    setPages((currentPages) =>
+      currentPages.map((page, index) => {
+        if (index !== pageIndex) return page
+
+        return {
+          ...page,
+          checklist: page.checklist.map((item, index) =>
+            index === itemIndex ? { ...item, text: e.target.value } : item
+          ),
+        }
+      })
+    )
+  }
+
+  // Destroy editors when component unmounts
   useEffect(() => {
     return () => {
       pagesRef.current.forEach((page) => {
@@ -74,8 +130,8 @@ export default function Journal() {
               </Button>
             </TabsList>
           </div>
-          {pages.map((page, index) => (
-            <TabsContent value={index}>
+          {pages.map((page, pageIndex) => (
+            <TabsContent value={pageIndex}>
               <div className="flex items-center gap-3">
                 {/* Journal page */}
                 <div className="h-auto w-auto rounded-sm bg-[url('https://images.unsplash.com/photo-1653299832314-5d3dc1e5a83c?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')] p-3 drop-shadow-xl/80">
@@ -114,18 +170,40 @@ export default function Journal() {
                         />
                       </div>
                     </div>
-                    <JournalPage editor={page.editor} />
+                    <div className="journal-body flex gap-3">
+                      <EditorContent
+                        editor={page.editor}
+                        className="body-editor font-[PT_Serif]"
+                      />
+                    </div>
                   </div>
                 </div>
-                <div className="h-[15cm] w-[6cm] rounded-r-md bg-white p-2 drop-shadow-xl">
+                <div className="flex h-[15cm] w-[6cm] flex-col gap-2 rounded-r-md bg-white p-2 drop-shadow-xl">
+                  <Label>Checklist</Label>
                   <Field orientation="vertical">
-                    {Array.from({ length: lists[index] }, (_, __) => (
-                      <Field orientation="horizontal">
-                        <Checkbox id={index.toString()} name="terms-checkbox" />
-                        <Input />
+                    {page.checklist.map((item, itemIndex) => (
+                      <Field key={itemIndex} orientation="horizontal">
+                        <Checkbox
+                          checked={item.checked}
+                          onCheckedChange={(value) =>
+                            updateListItemCheckbox(pageIndex, itemIndex, value)
+                          }
+                          name="terms-checkbox"
+                        />
+                        <Input
+                          value={item.text}
+                          onChange={(e) =>
+                            updateListItemText(pageIndex, itemIndex, e)
+                          }
+                        />
                       </Field>
                     ))}
-                    <Button variant="outline">+</Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => createListItem(page.id)}
+                    >
+                      +
+                    </Button>
                   </Field>
                 </div>
               </div>
