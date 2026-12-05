@@ -8,13 +8,16 @@ namespace backend.Controllers
     public class JournalPageController : ControllerBase
     {
         [HttpPost]
-        public ActionResult Save(JournalPageDto journalPageDto)
+        public ActionResult Save(List<JournalPageDto> journalPageDtos)
         {
-            Console.WriteLine(journalPageDto.Date);
-            Console.WriteLine(journalPageDto.Title);
-            Console.WriteLine(journalPageDto.Body);
+            foreach (JournalPageDto journalPageDto in journalPageDtos)
+            {
+                Console.WriteLine(journalPageDto.Date);
+                Console.WriteLine(journalPageDto.Title);
+                Console.WriteLine(journalPageDto.Body);
+            }
 
-            return Ok();
+            return Ok(new { message = "good job" });
         }
     }
 }
