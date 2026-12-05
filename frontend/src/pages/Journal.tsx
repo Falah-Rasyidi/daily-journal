@@ -1,11 +1,16 @@
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { EditorContent, Editor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
+import { TrashIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 interface JournalPage {
@@ -31,10 +36,23 @@ interface ListItem {
 
 export default function Journal() {
   // Journal pages
-  const [pages, setPages] = useState<JournalPage[]>([])
+  const [pages, setPages] = useState<JournalPage[]>([
+    {
+      id: crypto.randomUUID(),
+      title: "New entry",
+      date: "",
+      editor: new Editor({
+        extensions: [StarterKit],
+      }),
+
+      checklist: [],
+    },
+  ])
+
   const pagesRef = useRef<JournalPage[]>(pages)
   pagesRef.current = pages
 
+  // Create journal page or list item
   function createJournalPage() {
     const newPage: JournalPage = {
       id: crypto.randomUUID(),
@@ -49,7 +67,6 @@ export default function Journal() {
 
     setPages((prev) => [...prev, newPage])
   }
-
   function createListItem(pageId: string) {
     const newListItem: ListItem = {
       pageId: pageId,
@@ -104,26 +121,51 @@ export default function Journal() {
     )
   }
 
+  // Delete journal page or list item
+  function deleteJournalPage(pageIndex: number) {
+    if (!confirm("Delete this entry?")) return
+
+    if (pagesRef.current.length === 1) {
+      alert("Cannot delete last entry")
+      return
+    }
+
+    setPages((prev) => prev.filter((_, index) => index !== pageIndex))
+  }
+  function deleteListItem(pageIndex: number, itemIndex: number) {
+    setPages((prev) =>
+      prev.map((page, index) =>
+        index === pageIndex
+          ? {
+              ...page,
+              checklist: page.checklist.filter(
+                (_, index) => index !== itemIndex
+              ),
+            }
+          : page
+      )
+    )
+  }
+
   // Destroy editors when component unmounts
   useEffect(() => {
     return () => {
-      pagesRef.current.forEach(async (page) => {
-        const payload: JournalPageDto = {
+      const payload: JournalPageDto[] = []
+      pagesRef.current.forEach((page) => {
+        payload.push({
           title: page.title,
           date: page.date,
           body: page.editor.getText(),
-        }
-
-        const response = await fetch("http://localhost:5219/journalpage", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
         })
+      })
 
-        const json = await response.json()
-        console.log(json)
+      console.log("sending " + JSON.stringify(payload))
+      fetch("http://localhost:5219/journalpage", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
       })
     }
   }, [])
@@ -157,36 +199,43 @@ export default function Journal() {
                   <div className="flex flex-col">
                     <div className="journal-header">
                       <div className="headers">
-                        <input
-                          type="text"
-                          id={crypto.randomUUID()}
-                          value={page.title}
-                          onChange={(e) =>
-                            setPages((prev) =>
-                              prev.map((p) =>
-                                p.id === page.id
-                                  ? { ...p, title: e.target.value }
-                                  : p
+                        <div className="flex justify-end pr-1">
+                          <button onClick={() => deleteJournalPage(pageIndex)}>
+                            <TrashIcon width="4mm" height="5mm" />
+                          </button>
+                        </div>
+                        <div className="flex justify-between">
+                          <input
+                            type="text"
+                            id={crypto.randomUUID()}
+                            value={page.title}
+                            onChange={(e) =>
+                              setPages((prev) =>
+                                prev.map((p) =>
+                                  p.id === page.id
+                                    ? { ...p, title: e.target.value }
+                                    : p
+                                )
                               )
-                            )
-                          }
-                          className="text-[18px] outline-none"
-                          placeholder="Entry title"
-                        />
-                        <input
-                          type="date"
-                          value={page.date}
-                          onChange={(e) =>
-                            setPages((prev) =>
-                              prev.map((p) =>
-                                p.id === page.id
-                                  ? { ...p, date: e.target.value }
-                                  : p
+                            }
+                            className="text-[18px] outline-none"
+                            placeholder="Entry title"
+                          />
+                          <input
+                            type="date"
+                            value={page.date}
+                            onChange={(e) =>
+                              setPages((prev) =>
+                                prev.map((p) =>
+                                  p.id === page.id
+                                    ? { ...p, date: e.target.value }
+                                    : p
+                                )
                               )
-                            )
-                          }
-                          className="outline-none"
-                        />
+                            }
+                            className="outline-none"
+                          />
+                        </div>
                       </div>
                     </div>
                     <div className="journal-body flex gap-3">
@@ -209,12 +258,23 @@ export default function Journal() {
                           }
                           name="terms-checkbox"
                         />
-                        <Input
-                          value={item.text}
-                          onChange={(e) =>
-                            updateListItemText(pageIndex, itemIndex, e)
-                          }
-                        />
+                        <InputGroup>
+                          <InputGroupInput
+                            value={item.text}
+                            onChange={(e) =>
+                              updateListItemText(pageIndex, itemIndex, e)
+                            }
+                          />
+                          <InputGroupAddon align="inline-end">
+                            <button
+                              onClick={() =>
+                                deleteListItem(pageIndex, itemIndex)
+                              }
+                            >
+                              <TrashIcon width="4mm" height="4mm" />
+                            </button>
+                          </InputGroupAddon>
+                        </InputGroup>
                       </Field>
                     ))}
                     <Button
