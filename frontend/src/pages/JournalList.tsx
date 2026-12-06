@@ -1,14 +1,31 @@
 import NewJournalCover from "@/components/journals/NewJournalCover"
 import JournalCover from "../components/journals/JournalCover"
+import { useEffect, useState } from "react"
+
+export interface JournalCover {
+  userID: number
+  journalID: number
+  journalName: string
+}
 
 export default function JournalList() {
+  const [journals, setJournals] = useState<JournalCover[]>([])
+
+  useEffect(() => {
+    fetch(`http://localhost:5219/journal/${localStorage.getItem("id")}`)
+      .then((response) => response.json())
+      .then((data) => {
+        setJournals(data)
+      })
+  }, [])
+
   return (
     <>
-      <div className="flex items-center justify-center gap-5 p-10">
-        <JournalCover url="https://images.unsplash.com/photo-1773761193222-4ad3b5ac23dc?q=80&w=711&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" />
-        <JournalCover url="https://images.unsplash.com/photo-1653299832314-5d3dc1e5a83c?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" />
-        <JournalCover url="https://images.unsplash.com/photo-1534312527009-56c7016453e6?q=80&w=2127&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" />
-        <NewJournalCover />
+      <div className="flex flex-wrap items-center justify-center gap-5 p-10">
+        {journals.map((journal) => (
+          <JournalCover id={journal.journalID} url="" />
+        ))}
+        <NewJournalCover setJournals={setJournals} />
       </div>
     </>
   )
