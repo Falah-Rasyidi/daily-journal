@@ -3,6 +3,7 @@
     public class Journal
     {
         public int JournalID { get; set; }
+        public string JournalName { get; set; }
 
         // Navigation properties
         public int UserID { get; set; }
