@@ -92,6 +92,23 @@ namespace backend.Controllers
                 page.Title = patchedPage?.Title ?? page.Title;
                 page.Date = patchedPage?.Date ?? page.Date;
                 page.Body = patchedPage?.Body ?? page.Body;
+
+                if (patchedPage?.Checklist is not null)
+                {
+                    var checklistItemList = new List<ChecklistItem>();
+                    foreach (ChecklistItemReadDto checklistItem in patchedPage.Checklist)
+                    {
+                        checklistItemList.Add(new ChecklistItem
+                        {
+                            ChecklistItemID = checklistItem.ChecklistItemID,
+                            Checked = checklistItem.Checked,
+                            Text = checklistItem.Text,
+                            JournalPageID = checklistItem.JournalPageID,
+                        });
+                    }
+
+                    page.Checklist = checklistItemList;
+                }
             }
 
             context.SaveChanges();

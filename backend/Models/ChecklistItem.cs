@@ -10,7 +10,7 @@ namespace backend.Models
 
         // Navigation properties
         [ForeignKey(nameof(JournalPage))]
-        public string JournalPageID { get; set; } = string.Empty;
+        public int JournalPageID { get; set; } = 0;
         public JournalPage JournalPage { get; set; }
     }
 }
