@@ -8,7 +8,7 @@
         // Navigation properties
         public int UserID { get; set; }
         public User User { get; set; }
-        public JournalPage[] JournalPages { get; set; } = [];
+        public List<JournalPage> JournalPages { get; set; } = [];
         public JournalPassword? JournalPassword { get; set; }
     }
 }

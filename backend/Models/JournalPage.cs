@@ -1,11 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
-namespace backend.Models
+﻿namespace backend.Models
 {
     public class JournalPage
     {
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public string JournalPageID { get; set; } = string.Empty;
+        public int JournalPageID { get; set; } = 0;
 
         public string Title { get; set; } = string.Empty;
 
@@ -16,6 +13,6 @@ namespace backend.Models
         // Navigation properties
         public int JournalID { get; set; }
         public Journal Journal { get; set; }
-        public ChecklistItem[] Checklist { get; set; } = [];
+        public List<ChecklistItem> Checklist { get; set; } = [];
     }
 }

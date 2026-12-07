@@ -1,23 +1,102 @@
-﻿using backend.Dtos;
+﻿using backend.Data;
+using backend.Dtos;
+using backend.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace backend.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
-    public class JournalPageController : ControllerBase
+    [Route("journal/{journalId}/pages")]
+    public class JournalPageController(AppDbContext context) : ControllerBase
     {
-        [HttpPost]
-        public ActionResult Save(List<JournalPageDto> journalPageDtos)
+        [HttpGet]
+        public IActionResult GetAll(int journalId)
         {
-            foreach (JournalPageDto journalPageDto in journalPageDtos)
+            var journalPages = context.JournalPage.Where(page => page.JournalID == journalId).ToList();
+            var journalPagesList = new List<JournalPageReadDto>();
+
+            foreach (JournalPage page in journalPages)
             {
-                Console.WriteLine(journalPageDto.Date);
-                Console.WriteLine(journalPageDto.Title);
-                Console.WriteLine(journalPageDto.Body);
+                var checklistItems = context.ChecklistItem.Where(item => item.JournalPageID == page.JournalPageID).ToList();
+                var checklistItemsList = new List<ChecklistItemReadDto>();
+
+                // Prepare checklist item DTOs
+                foreach (ChecklistItem checklistItem in checklistItems)
+                {
+                    checklistItemsList.Add(new ChecklistItemReadDto
+                    {
+                        JournalPageID = checklistItem.JournalPageID,
+                        ChecklistItemID = checklistItem.ChecklistItemID,
+                        Checked = checklistItem.Checked,
+                        Text = checklistItem.Text,
+                    });
+                }
+
+                journalPagesList.Add(new JournalPageReadDto
+                {
+                    JournalPageID = page.JournalPageID,
+                    Title = page.Title,
+                    Date = page.Date,
+                    Body = page.Body,
+                    Checklist = checklistItemsList
+                });
             }
 
-            return Ok(new { message = "good job" });
+            return Ok(journalPagesList);
+        }
+
+        [HttpPost]
+        public IActionResult Create(int journalId)
+        {
+            var newPage = new JournalPage
+            {
+                JournalID = journalId
+            };
+
+            context.JournalPage.Add(newPage);
+            context.SaveChanges();
+
+            return Ok(new { id = newPage.JournalPageID });
+        }
+
+        [HttpDelete]
+        [Route("{journalPageId}")]
+        public IActionResult Delete(int journalPageId)
+        {
+            context.JournalPage.Where(page => page.JournalPageID == journalPageId).ExecuteDelete();
+            context.SaveChanges();
+
+            return Ok();
+        }
+
+        [HttpPatch]
+        public IActionResult SaveAll(int journalId, List<JournalPageReadDto> journalPagePatchDto)
+        {
+            foreach (JournalPageReadDto patch in journalPagePatchDto)
+            {
+                Console.WriteLine(patch.Title);
+                Console.WriteLine(patch.Body);
+            }
+
+            var existingPage = context.JournalPage.Where(page => page.JournalID == journalId).ToList();
+            if (existingPage is null)
+            {
+                return NotFound("Couldn't find journal");
+            }
+
+            foreach (JournalPage page in existingPage)
+            {
+                var patchedPage = journalPagePatchDto.Find(p => p.JournalPageID == page.JournalPageID);
+
+                page.Title = patchedPage?.Title ?? page.Title;
+                page.Date = patchedPage?.Date ?? page.Date;
+                page.Body = patchedPage?.Body ?? page.Body;
+            }
+
+            context.SaveChanges();
+
+            return Ok();
         }
     }
 }
