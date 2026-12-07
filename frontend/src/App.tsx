@@ -10,7 +10,7 @@ export function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<JournalList />} />
-          <Route path="/journal" element={<Journal />} />
+          <Route path="/journal/:id" element={<Journal />} />
         </Routes>
       </BrowserRouter>
     </>
