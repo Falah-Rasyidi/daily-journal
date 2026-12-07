@@ -8,7 +8,7 @@ import { useParams } from "react-router"
 export interface JournalPage {
   journalPageID: number
   title: string
-  date: Date
+  date: string
   body: string
   checklist: ChecklistItem[]
 }
@@ -69,7 +69,7 @@ export default function Journal() {
           {
             journalPageID: data.id,
             title: "",
-            date: new Date(),
+            date: new Date().toLocaleDateString("en-CA"),
             body: "",
             checklist: [],
           },

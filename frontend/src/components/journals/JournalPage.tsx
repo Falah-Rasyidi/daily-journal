@@ -67,12 +67,12 @@ export default function JournalPage({
                 />
                 <input
                   type="date"
-                  value={date.toLocaleString()}
+                  value={date.split("T")[0]}
                   onChange={(e) =>
                     setJournalPages((prev) =>
                       prev.map((page) =>
                         page.journalPageID === journalPageID
-                          ? { ...page, date: new Date(e.target.value) }
+                          ? { ...page, date: e.target.value }
                           : page
                       )
                     )
