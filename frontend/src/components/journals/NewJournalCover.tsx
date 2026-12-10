@@ -1,4 +1,4 @@
-import type { JournalCover } from "@/pages/JournalList"
+import type { JournalCoverProps } from "@/pages/JournalList"
 import {
   Dialog,
   DialogClose,
@@ -15,7 +15,7 @@ import { Button } from "../ui/button"
 import { useState } from "react"
 
 interface NewJournalCoverProps {
-  setJournals: React.Dispatch<React.SetStateAction<JournalCover[]>>
+  setJournals: React.Dispatch<React.SetStateAction<JournalCoverProps[]>>
 }
 interface CreateJournalCoverDto {
   userId: number

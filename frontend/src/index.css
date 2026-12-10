@@ -244,6 +244,28 @@
   width: 100%;
   line-height: 1.3;
 }
+.btn {
+  opacity: 0;
+  transition: 0.2s;
+  border-radius: 2px;
+  padding: 20px 5px;
+  font-weight: bold;
+  font-size: 16px;
+}
+.journal-buttons .btn button {
+  display: block;
+  margin: 10px 0;
+  color: grey;
+}
+.journal-buttons:hover .btn {
+  opacity: 1;
+}
+.journal-buttons .btn #edit:hover {
+  color: black;
+}
+.journal-buttons .btn #delete:hover {
+  color: red;
+}
 
 /* Journal pages */
 /* Journal header */
