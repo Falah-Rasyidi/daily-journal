@@ -54,7 +54,6 @@ namespace backend.Controllers
         [Route("{id}")]
         public IActionResult Rename(int id, JournalEditDto journalEditDto)
         {
-            Console.WriteLine("journal id: " + id + ", new journal name: " + journalEditDto.JournalName);
             var journal = context.Journal.FirstOrDefault(journal => journal.JournalID == id);
             journal.JournalName = journalEditDto.JournalName;
 
@@ -67,7 +66,6 @@ namespace backend.Controllers
         [Route("{id}")]
         public IActionResult Delete(int id)
         {
-            Console.WriteLine("THE ID IS " + id);
             context.Journal.Where(journal => journal.JournalID == id).ExecuteDelete();
             context.SaveChanges();
 
