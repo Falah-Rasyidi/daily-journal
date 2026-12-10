@@ -62,8 +62,15 @@ namespace backend.Controllers
 
         [HttpDelete]
         [Route("{journalPageId}")]
-        public IActionResult Delete(int journalPageId)
+        public IActionResult Delete(int journalId, int journalPageId)
         {
+            // Don't delete remaining entry
+            var journalPages = context.JournalPage.Where(page => page.JournalID == journalId).ToList();
+            if (journalPages.Count == 1)
+            {
+                return UnprocessableEntity(new { message = "Cannot delete last entry" });
+            }
+
             context.JournalPage.Where(page => page.JournalPageID == journalPageId).ExecuteDelete();
             context.SaveChanges();
 

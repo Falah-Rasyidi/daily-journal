@@ -32,11 +32,18 @@ export default function JournalPage({
   function deleteJournalPage() {
     fetch(`http://localhost:5219/journal/${journalID}/pages/${journalPageID}`, {
       method: "DELETE",
+    }).then((response) => {
+      switch (response.status) {
+        case 200:
+          setJournalPages((prev) =>
+            prev.filter((page) => page.journalPageID !== journalPageID)
+          )
+          break
+        case 422: // Can't delete last entry
+          alert("Cannot delete last entry")
+          break
+      }
     })
-
-    setJournalPages((prev) =>
-      prev.filter((page) => page.journalPageID !== journalPageID)
-    )
   }
 
   return (
@@ -85,7 +92,7 @@ export default function JournalPage({
           <div className="journal-body flex gap-3">
             <EditorContent
               editor={editor}
-              className="body-editor font-[PT_Serif]"
+              className="body-editor pr-0 pl-0 font-[PT_Serif]"
             />
           </div>
         </div>
