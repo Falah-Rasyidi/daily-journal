@@ -17,7 +17,7 @@ export default function JournalPage({
 
     // Fires whenever the editor's content changes
     onUpdate: ({ editor }) => {
-      const updatedBody = editor.getText()
+      const updatedBody = editor.getHTML()
 
       setJournalPages((prev) =>
         prev.map((page) =>
