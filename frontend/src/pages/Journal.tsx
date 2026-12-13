@@ -79,9 +79,9 @@ export default function Journal() {
 
   return (
     <>
-      <div className="flex h-screen items-center justify-center gap-3 bg-[url('assets/table.jpg')] bg-cover">
-        <Tabs className="flex items-center" orientation="vertical">
-          <div className="h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2 drop-shadow-xl">
+      <div className="flex items-start justify-center gap-3 bg-[url('assets/table.jpg')] bg-contain">
+        <Tabs className="flex" orientation="vertical">
+          <div className="sticky top-50 h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2 drop-shadow-xl">
             <TabsList className="w-full gap-2">
               {journalPages.map((page, index) => (
                 <TabsTrigger key={page.journalPageID} value={index}>
@@ -99,7 +99,7 @@ export default function Journal() {
           </div>
           {journalPages.map((page, index) => (
             <TabsContent key={page.journalPageID} value={index}>
-              <div className="flex items-center gap-3">
+              <div className="flex gap-3">
                 <JournalPage
                   journalID={Number(id)}
                   setJournalPages={setJournalPages}

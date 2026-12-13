@@ -88,7 +88,7 @@ export default function JournalChecklist({
 
   return (
     <>
-      <div className="flex h-[15cm] w-[6cm] flex-col gap-2 rounded-r-md bg-white p-2 drop-shadow-xl">
+      <div className="sticky top-50 flex h-[15cm] w-[6cm] flex-col gap-2 rounded-r-md bg-white p-2 drop-shadow-xl">
         <Label>Checklist</Label>
         <Field orientation="vertical">
           {checklist.map((item, index) => (

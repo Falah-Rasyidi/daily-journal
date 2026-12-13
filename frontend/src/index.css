@@ -275,8 +275,8 @@
     10% 29px;
   background-color: #fcfaed;
   background-position-y: 15px;
-  width: 148mm;
-  height: 15mm;
+  min-width: 148mm;
+  min-height: 15mm;
 }
 .headers {
   display: flex;
@@ -285,8 +285,8 @@
   margin-left: 1cm;
   border-left: 2px solid rgba(161, 76, 70, 0.45);
   padding: 1mm 2mm 0 2mm;
-  width: 138mm;
-  height: 15mm;
+  min-width: 138mm;
+  min-height: 15mm;
 }
 
 /* Journal body */
@@ -301,20 +301,21 @@
   background-color: #fcfaed;
   background-position-y: 29px;
   width: 148mm;
-  height: 200mm;
+  height: auto;
+  min-height: 200mm;
 }
 .body-editor {
   margin-left: 1cm;
   border-left: 2px solid rgba(161, 76, 70, 0.45);
   padding: 8px 2mm;
   width: 139mm;
-  height: 200mm;
+  min-height: 200mm;
   font-size: 16px;
   line-height: 29px;
 }
 .body-editor > .ProseMirror {
   width: 134mm;
-  height: 200mm;
+  min-height: 200mm;
 }
 .body-editor > .ProseMirror-focused {
   outline: none;
