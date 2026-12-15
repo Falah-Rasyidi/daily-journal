@@ -3,13 +3,14 @@ import JournalPage from "@/components/journals/JournalPage"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useEffect, useRef, useState } from "react"
-import { useParams } from "react-router"
+import { Link, useParams } from "react-router"
 
 export interface JournalPage {
   journalPageID: number
   title: string
   date: string
   body: string
+  mood: number
   checklist: ChecklistItem[]
 }
 export interface ChecklistItem {
@@ -72,6 +73,7 @@ export default function Journal() {
             date: new Date().toLocaleDateString("en-CA"),
             body: "",
             checklist: [],
+            mood: 0,
           },
         ])
       })
@@ -82,6 +84,7 @@ export default function Journal() {
       <div className="flex items-start justify-center gap-3 bg-[url('assets/table.jpg')] bg-contain">
         <Tabs className="flex" orientation="vertical">
           <div className="sticky top-50 h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2 drop-shadow-xl">
+            <Link to="/moodtracker">mood tracker</Link>
             <TabsList className="w-full gap-2">
               {journalPages.map((page, index) => (
                 <TabsTrigger key={page.journalPageID} value={index}>

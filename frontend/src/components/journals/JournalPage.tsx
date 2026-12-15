@@ -3,7 +3,6 @@ import { EditorContent, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import { TrashIcon } from "lucide-react"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
-import { useState } from "react"
 
 type MoodOption = { level: number; colour: string }
 
@@ -23,6 +22,7 @@ export default function JournalPage({
   title,
   date,
   body,
+  mood,
 }: JournalContentProps) {
   const editor = useEditor({
     extensions: [StarterKit],
@@ -41,8 +41,6 @@ export default function JournalPage({
       )
     },
   })
-
-  const [mood, setMood] = useState<MoodOption>(moodOptions[0])
 
   function deleteJournalPage() {
     fetch(`http://localhost:5219/journal/${journalID}/pages/${journalPageID}`, {
@@ -64,7 +62,13 @@ export default function JournalPage({
   function handleMoodChange(
     e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
   ) {
-    setMood(moodOptions[parseInt(e.target.value)])
+    setJournalPages((prev) =>
+      prev.map((page) =>
+        page.journalPageID === journalPageID
+          ? { ...page, mood: parseInt(e.target.value) }
+          : page
+      )
+    )
   }
 
   return (
@@ -81,7 +85,7 @@ export default function JournalPage({
                     render={
                       <div
                         className="h-5 w-5 rounded-full border border-[#A3A3A3]"
-                        style={{ backgroundColor: mood.colour }}
+                        style={{ backgroundColor: moodOptions[mood].colour }}
                       ></div>
                     }
                   />
@@ -96,7 +100,7 @@ export default function JournalPage({
                         value="1"
                         name="mood"
                         onChange={(e) => handleMoodChange(e)}
-                        checked={mood.level === 1}
+                        checked={mood === 1}
                       />
                       <input
                         type="radio"
@@ -104,7 +108,7 @@ export default function JournalPage({
                         value="2"
                         name="mood"
                         onChange={(e) => handleMoodChange(e)}
-                        checked={mood.level === 2}
+                        checked={mood === 2}
                       />
                       <input
                         type="radio"
@@ -112,7 +116,7 @@ export default function JournalPage({
                         value="3"
                         name="mood"
                         onChange={(e) => handleMoodChange(e)}
-                        checked={mood.level === 3}
+                        checked={mood === 3}
                       />
                       <input
                         type="radio"
@@ -120,7 +124,7 @@ export default function JournalPage({
                         value="4"
                         name="mood"
                         onChange={(e) => handleMoodChange(e)}
-                        checked={mood.level === 4}
+                        checked={mood === 4}
                       />
                       <input
                         type="radio"
@@ -128,7 +132,7 @@ export default function JournalPage({
                         value="5"
                         name="mood"
                         onChange={(e) => handleMoodChange(e)}
-                        checked={mood.level === 5}
+                        checked={mood === 5}
                       />
                     </div>
                   </HoverCardContent>
