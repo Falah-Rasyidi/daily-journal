@@ -303,8 +303,8 @@
   font: inherit;
 }
 .mood-buttons input[type="radio"]::before {
-  transform: scale(0);
-  transition: 120ms transform ease-in-out;
+  opacity: 20%;
+  transition: 120ms opacity ease-in-out;
   border-radius: 50%;
   background-color: CanvasText;
   width: 0.7cm;
@@ -312,7 +312,7 @@
   content: "";
 }
 .mood-buttons input[type="radio"]:checked::before {
-  transform: scale(1);
+  opacity: 100%;
 }
 #mood1::before {
   box-shadow: inset 2em 2em #f65f13;
