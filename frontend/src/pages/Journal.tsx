@@ -5,7 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router"
 
-export interface JournalPage {
+export type JournalPage = {
   journalPageID: number
   title: string
   date: string
@@ -13,20 +13,29 @@ export interface JournalPage {
   mood: number
   checklist: ChecklistItem[]
 }
-export interface ChecklistItem {
+export type ChecklistItem = {
   journalPageID: number
   checklistItemID: number
   checked: boolean
   text: string
 }
 
+export type Activity = {
+  date: string
+  count: number
+  level: number
+}
+
 export type JournalContentProps = JournalPage & {
   journalID: number
   setJournalPages: React.Dispatch<React.SetStateAction<JournalPage[]>>
+  setDates: React.Dispatch<React.SetStateAction<Activity[]>>
 }
 
 export default function Journal() {
   const { id } = useParams<{ id: string }>()
+  const [dates, setDates] = useState<Activity[]>([])
+  const datesRef = useRef(dates)
   const [journalPages, setJournalPages] = useState<JournalPage[]>([])
   const journalPagesRef = useRef(journalPages)
 
@@ -57,7 +66,29 @@ export default function Journal() {
   }, [])
   useEffect(() => {
     journalPagesRef.current = journalPages
+
+    // create and populate dates array
+    var emptyDates = getDates(2026)
+
+    // lookup map for retrieved moods
+    const backendLookup = new Map(
+      journalPagesRef.current.map((page) => [
+        page.date.split("T")[0],
+        page.mood,
+      ])
+    )
+
+    // merge dates
+    setDates(
+      emptyDates.map((day) => ({
+        ...day,
+        level: backendLookup.get(day.date) ?? day.level,
+      }))
+    )
   }, [journalPages])
+  useEffect(() => {
+    datesRef.current = dates
+  }, [dates])
 
   function createJournalPage() {
     fetch(`http://localhost:5219/journal/${id}/pages`, {
@@ -78,17 +109,38 @@ export default function Journal() {
         ])
       })
   }
+  function getDates(year: number) {
+    const dates = []
+    // Start at Jan 1 in UTC
+    const current = new Date(Date.UTC(year, 0, 1))
+
+    while (current.getUTCFullYear() === year) {
+      // toISOString() returns "YYYY-MM-DDTHH:mm:ss.sssZ"
+      dates.push({
+        date: current.toISOString().slice(0, 10),
+        count: 0,
+        level: 0,
+      })
+
+      current.setUTCDate(current.getUTCDate() + 1)
+    }
+
+    return dates
+  }
 
   return (
     <>
       <div className="flex items-start justify-center gap-3 bg-[url('assets/table.jpg')] bg-contain">
         <Tabs className="flex" orientation="vertical">
           <div className="sticky top-50 h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2 drop-shadow-xl">
-            <Link to="/moodtracker">mood tracker</Link>
+            <Link to="/moodtracker" state={datesRef.current}>
+              mood tracker
+            </Link>
             <TabsList className="w-full gap-2">
               {journalPages.map((page, index) => (
                 <TabsTrigger key={page.journalPageID} value={index}>
-                  {page.title || "New entry"}
+                  {page.title ||
+                    page.date.split("T")[0].split("-").reverse().join("/")}
                 </TabsTrigger>
               ))}
               <Button
@@ -106,11 +158,13 @@ export default function Journal() {
                 <JournalPage
                   journalID={Number(id)}
                   setJournalPages={setJournalPages}
+                  setDates={setDates}
                   {...page}
                 />
                 <JournalChecklist
                   journalID={Number(id)}
                   setJournalPages={setJournalPages}
+                  setDates={setDates}
                   {...page}
                 />
               </div>

@@ -18,6 +18,7 @@ const moodOptions: MoodOption[] = [
 export default function JournalPage({
   journalID,
   setJournalPages,
+  setDates,
   journalPageID,
   title,
   date,
@@ -67,6 +68,12 @@ export default function JournalPage({
         page.journalPageID === journalPageID
           ? { ...page, mood: parseInt(e.target.value) }
           : page
+      )
+    )
+
+    setDates((prev) =>
+      prev.map((day) =>
+        day.date === date ? { ...day, mood: parseInt(e.target.value) } : day
       )
     )
   }
