@@ -18,7 +18,6 @@ export default function JournalList() {
       fetch(`http://localhost:5219/journal/${localStorage.getItem("id")}`)
         .then((response) => response.json())
         .then((data) => {
-          console.log(data)
           setJournals(data)
         })
     }
