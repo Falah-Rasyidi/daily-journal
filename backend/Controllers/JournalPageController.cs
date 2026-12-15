@@ -39,6 +39,7 @@ namespace backend.Controllers
                     Title = page.Title,
                     Date = page.Date,
                     Body = page.Body,
+                    Mood = page.Mood,
                     Checklist = checklistItemsList
                 });
             }
@@ -99,6 +100,7 @@ namespace backend.Controllers
                 page.Title = patchedPage?.Title ?? page.Title;
                 page.Date = patchedPage?.Date ?? page.Date;
                 page.Body = patchedPage?.Body ?? page.Body;
+                page.Mood = patchedPage?.Mood ?? page.Mood;
 
                 if (patchedPage?.Checklist is not null)
                 {
