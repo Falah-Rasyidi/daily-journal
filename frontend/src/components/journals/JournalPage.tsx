@@ -2,6 +2,19 @@ import type { JournalPage, JournalContentProps } from "@/pages/Journal"
 import { EditorContent, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import { TrashIcon } from "lucide-react"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
+import { useState } from "react"
+
+type MoodOption = { level: number; colour: string }
+
+const moodOptions: MoodOption[] = [
+  { level: 0, colour: "white" },
+  { level: 1, colour: "#f65f13" },
+  { level: 2, colour: "#ffe500" },
+  { level: 3, colour: "#a6e920" },
+  { level: 4, colour: "#33adff" },
+  { level: 5, colour: "#ff0aad" },
+]
 
 export default function JournalPage({
   journalID,
@@ -29,6 +42,8 @@ export default function JournalPage({
     },
   })
 
+  const [mood, setMood] = useState<MoodOption>(moodOptions[0])
+
   function deleteJournalPage() {
     fetch(`http://localhost:5219/journal/${journalID}/pages/${journalPageID}`, {
       method: "DELETE",
@@ -46,13 +61,79 @@ export default function JournalPage({
     })
   }
 
+  function handleMoodChange(
+    e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
+  ) {
+    setMood(moodOptions[parseInt(e.target.value)])
+  }
+
   return (
     <>
       <div className="mt-10 mb-10 h-auto w-auto rounded-sm bg-[url('https://images.unsplash.com/photo-1653299832314-5d3dc1e5a83c?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')] bg-repeat-y p-3 drop-shadow-xl/80">
         <div className="flex flex-col">
           <div className="journal-header">
             <div className="headers">
-              <div className="flex justify-end pr-1">
+              <div className="flex items-center justify-between pt-2 pr-1">
+                <HoverCard>
+                  <HoverCardTrigger
+                    delay={10}
+                    closeDelay={100}
+                    render={
+                      <div
+                        className="h-5 w-5 rounded-full border border-[#A3A3A3]"
+                        style={{ backgroundColor: mood.colour }}
+                      ></div>
+                    }
+                  />
+                  <HoverCardContent
+                    side={"right"}
+                    className="flex w-fit flex-col gap-0.5 p-1"
+                  >
+                    <div className="mood-buttons grid grid-flow-col gap-1 p-1">
+                      <input
+                        type="radio"
+                        id="mood1"
+                        value="1"
+                        name="mood"
+                        onChange={(e) => handleMoodChange(e)}
+                        checked={mood.level === 1}
+                      />
+                      <input
+                        type="radio"
+                        id="mood2"
+                        value="2"
+                        name="mood"
+                        onChange={(e) => handleMoodChange(e)}
+                        checked={mood.level === 2}
+                      />
+                      <input
+                        type="radio"
+                        id="mood3"
+                        value="3"
+                        name="mood"
+                        onChange={(e) => handleMoodChange(e)}
+                        checked={mood.level === 3}
+                      />
+                      <input
+                        type="radio"
+                        id="mood4"
+                        value="4"
+                        name="mood"
+                        onChange={(e) => handleMoodChange(e)}
+                        checked={mood.level === 4}
+                      />
+                      <input
+                        type="radio"
+                        id="mood5"
+                        value="5"
+                        name="mood"
+                        onChange={(e) => handleMoodChange(e)}
+                        checked={mood.level === 5}
+                      />
+                    </div>
+                  </HoverCardContent>
+                </HoverCard>
+
                 <button onClick={() => deleteJournalPage()}>
                   <TrashIcon width="4mm" height="5mm" />
                 </button>

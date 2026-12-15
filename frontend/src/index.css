@@ -276,7 +276,7 @@
   background-color: #fcfaed;
   background-position-y: 15px;
   min-width: 148mm;
-  min-height: 15mm;
+  min-height: 20mm;
 }
 .headers {
   display: flex;
@@ -286,7 +286,48 @@
   border-left: 2px solid rgba(161, 76, 70, 0.45);
   padding: 1mm 2mm 0 2mm;
   min-width: 138mm;
-  min-height: 15mm;
+  min-height: 20mm;
+}
+.mood-buttons input[type="radio"] {
+  display: grid;
+  place-content: center;
+  transform: translateY(-0.075em);
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  border: 1px solid #adadad;
+  border-radius: 50%;
+  width: 0.75cm;
+  height: 0.75cm;
+  color: currentColor;
+  font: inherit;
+}
+.mood-buttons input[type="radio"]::before {
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  border-radius: 50%;
+  background-color: CanvasText;
+  width: 0.7cm;
+  height: 0.7cm;
+  content: "";
+}
+.mood-buttons input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+#mood1::before {
+  box-shadow: inset 2em 2em #f65f13;
+}
+#mood2::before {
+  box-shadow: inset 2em 2em #ffe500;
+}
+#mood3::before {
+  box-shadow: inset 2em 2em #a6e920;
+}
+#mood4::before {
+  box-shadow: inset 2em 2em #33adff;
+}
+#mood5::before {
+  box-shadow: inset 2em 2em #ff0aad;
 }
 
 /* Journal body */
