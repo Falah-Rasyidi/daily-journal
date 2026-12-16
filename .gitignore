@@ -4,6 +4,7 @@
 ## Get latest from `dotnet new gitignore`
 
 TODO.txt
+backend/Data/daily-journal.db
 
 # Stuff
 *.local
