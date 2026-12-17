@@ -81,12 +81,6 @@ namespace backend.Controllers
         [HttpPatch]
         public IActionResult SaveAll(int journalId, List<JournalPageReadDto> journalPagePatchDto)
         {
-            foreach (JournalPageReadDto patch in journalPagePatchDto)
-            {
-                Console.WriteLine(patch.Title);
-                Console.WriteLine(patch.Body);
-            }
-
             var existingPage = context.JournalPage.Where(page => page.JournalID == journalId).ToList();
             if (existingPage is null)
             {
