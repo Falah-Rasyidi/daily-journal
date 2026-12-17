@@ -73,17 +73,28 @@ export default function JournalChecklist({
   }
 
   // Delete
-  function deleteListItem(journalPageID: number, itemIdx: number) {
-    setJournalPages((prev) =>
-      prev.map((page) =>
-        page.journalPageID === journalPageID
-          ? {
-              ...page,
-              checklist: page.checklist.filter((_, idx) => idx !== itemIdx),
-            }
-          : page
-      )
-    )
+  function deleteListItem(journalPageID: number, checklistItemID: number) {
+    fetch(
+      `http://localhost:5219/pages/${journalPageID}/checklist/${checklistItemID}`,
+      {
+        method: "DELETE",
+      }
+    ).then((response) => {
+      if (response.ok) {
+        setJournalPages((prev) =>
+          prev.map((page) =>
+            page.journalPageID === journalPageID
+              ? {
+                  ...page,
+                  checklist: page.checklist.filter(
+                    (item) => item.checklistItemID !== checklistItemID
+                  ),
+                }
+              : page
+          )
+        )
+      }
+    })
   }
 
   return (
@@ -106,7 +117,11 @@ export default function JournalChecklist({
                   onChange={(e) => updateListItemText(journalPageID, index, e)}
                 />
                 <InputGroupAddon align="inline-end">
-                  <button onClick={() => deleteListItem(journalPageID, index)}>
+                  <button
+                    onClick={() =>
+                      deleteListItem(journalPageID, item.checklistItemID)
+                    }
+                  >
                     <TrashIcon width="4mm" height="4mm" />
                   </button>
                 </InputGroupAddon>

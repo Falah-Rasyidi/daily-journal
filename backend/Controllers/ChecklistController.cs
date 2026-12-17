@@ -2,6 +2,7 @@
 using backend.Dtos;
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace backend.Controllers
 {
@@ -41,6 +42,16 @@ namespace backend.Controllers
             context.SaveChanges();
 
             return Ok(new { id = newItem.ChecklistItemID });
+        }
+
+        [HttpDelete]
+        [Route("{id}")]
+        public IActionResult Delete(int id)
+        {
+            context.ChecklistItem.Where(item => item.ChecklistItemID == id).ExecuteDelete();
+            context.SaveChanges();
+
+            return Ok();
         }
     }
 }
