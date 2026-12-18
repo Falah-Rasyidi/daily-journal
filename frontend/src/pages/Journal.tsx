@@ -1,9 +1,10 @@
 import JournalChecklist from "@/components/journals/JournalChecklist"
+import JournalMoodTracker from "@/components/journals/JournalMoodTracker"
 import JournalPage from "@/components/journals/JournalPage"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useEffect, useRef, useState } from "react"
-import { Link, useParams } from "react-router"
+import { useParams } from "react-router"
 
 export type JournalPage = {
   journalPageID: number
@@ -86,9 +87,6 @@ export default function Journal() {
       }))
     )
   }, [journalPages])
-  useEffect(() => {
-    datesRef.current = dates
-  }, [dates])
 
   function createJournalPage() {
     fetch(`http://localhost:5219/journal/${id}/pages`, {
@@ -133,9 +131,7 @@ export default function Journal() {
       <div className="flex items-start justify-center gap-3 bg-[url('assets/wood-repeat.jpg')] bg-size-[875px_875px]">
         <Tabs className="flex" orientation="vertical">
           <div className="sticky top-50 h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2 drop-shadow-xl">
-            <Link to="/moodtracker" state={datesRef.current}>
-              mood tracker
-            </Link>
+            <JournalMoodTracker dates={dates} />
             <TabsList className="w-full gap-2">
               {journalPages.map((page, index) => (
                 <TabsTrigger key={page.journalPageID} value={index}>
