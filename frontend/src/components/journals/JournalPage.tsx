@@ -80,7 +80,7 @@ export default function JournalPage({
 
   return (
     <>
-      <div className="mt-10 mb-10 h-auto w-auto rounded-sm bg-[url('https://images.unsplash.com/photo-1653299832314-5d3dc1e5a83c?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')] bg-repeat-y p-3 drop-shadow-xl/80">
+      <div className="mt-10 mb-10 h-auto w-auto rounded-sm p-3 drop-shadow-xl/25">
         <div className="flex flex-col">
           <div className="journal-header">
             <div className="headers">
