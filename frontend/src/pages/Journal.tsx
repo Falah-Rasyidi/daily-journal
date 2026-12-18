@@ -130,7 +130,7 @@ export default function Journal() {
 
   return (
     <>
-      <div className="flex items-start justify-center gap-3 bg-[url('assets/wood-repeat.jpg')] bg-size-[1000px_1000px]">
+      <div className="flex items-start justify-center gap-3 bg-[url('assets/wood-repeat.jpg')] bg-size-[875px_875px]">
         <Tabs className="flex" orientation="vertical">
           <div className="sticky top-50 h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2 drop-shadow-xl">
             <Link to="/moodtracker" state={datesRef.current}>
