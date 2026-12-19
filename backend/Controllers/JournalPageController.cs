@@ -2,6 +2,7 @@
 using backend.Dtos;
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Controllers
@@ -79,39 +80,33 @@ namespace backend.Controllers
         }
 
         [HttpPatch]
-        public IActionResult SaveAll(int journalId, List<JournalPageReadDto> journalPagePatchDto)
+        [Route("{id}")]
+        public IActionResult Save(int journalId, int id, JournalPageReadDto journalPagePatchDto)
         {
-            var existingPage = context.JournalPage.Where(page => page.JournalID == journalId).ToList();
+            var existingPage = context.JournalPage.FirstOrDefault(page => page.JournalPageID == id);
             if (existingPage is null)
-            {
                 return NotFound("Couldn't find journal");
-            }
 
-            foreach (JournalPage page in existingPage)
+            existingPage.Title = journalPagePatchDto?.Title ?? existingPage.Title;
+            existingPage.Date = journalPagePatchDto?.Date ?? existingPage.Date;
+            existingPage.Body = journalPagePatchDto?.Body ?? existingPage.Body;
+            existingPage.Mood = journalPagePatchDto?.Mood ?? existingPage.Mood;
+
+            if (journalPagePatchDto?.Checklist is not null)
             {
-                var patchedPage = journalPagePatchDto.Find(p => p.JournalPageID == page.JournalPageID);
-
-                page.Title = patchedPage?.Title ?? page.Title;
-                page.Date = patchedPage?.Date ?? page.Date;
-                page.Body = patchedPage?.Body ?? page.Body;
-                page.Mood = patchedPage?.Mood ?? page.Mood;
-
-                if (patchedPage?.Checklist is not null)
+                var checklistItemList = new List<ChecklistItem>();
+                foreach (ChecklistItemReadDto checklistItem in journalPagePatchDto.Checklist)
                 {
-                    var checklistItemList = new List<ChecklistItem>();
-                    foreach (ChecklistItemReadDto checklistItem in patchedPage.Checklist)
+                    checklistItemList.Add(new ChecklistItem
                     {
-                        checklistItemList.Add(new ChecklistItem
-                        {
-                            ChecklistItemID = checklistItem.ChecklistItemID,
-                            Checked = checklistItem.Checked,
-                            Text = checklistItem.Text,
-                            JournalPageID = checklistItem.JournalPageID,
-                        });
-                    }
-
-                    page.Checklist = checklistItemList;
+                        ChecklistItemID = checklistItem.ChecklistItemID,
+                        Checked = checklistItem.Checked,
+                        Text = checklistItem.Text,
+                        JournalPageID = checklistItem.JournalPageID,
+                    });
                 }
+
+                existingPage.Checklist = checklistItemList;
             }
 
             context.SaveChanges();

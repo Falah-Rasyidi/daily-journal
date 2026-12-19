@@ -3,6 +3,7 @@ import { EditorContent, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import { TrashIcon } from "lucide-react"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
+import { useEffect } from "react"
 
 type MoodOption = { level: number; colour: string }
 
@@ -24,6 +25,7 @@ export default function JournalPage({
   date,
   body,
   mood,
+  checklist,
 }: JournalContentProps) {
   const editor = useEditor({
     extensions: [StarterKit],
@@ -42,6 +44,30 @@ export default function JournalPage({
       )
     },
   })
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetch(
+        `http://localhost:5219/journal/${journalID}/pages/${journalPageID}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            journalPageID: journalPageID,
+            title: title,
+            date: date,
+            body: body,
+            mood: mood,
+            checklist: checklist,
+          }),
+        }
+      )
+    }, 1500)
+
+    return () => clearTimeout(timer)
+  }, [title, date, body, mood, checklist])
 
   function deleteJournalPage() {
     if (confirm("Would you like to delete this entry?")) {
