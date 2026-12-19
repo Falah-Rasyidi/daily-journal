@@ -1,9 +1,8 @@
-import type { JournalCoverProps } from "@/pages/JournalList"
+import type { JournalCover } from "@/pages/JournalList"
 import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -14,15 +13,16 @@ import { Input } from "../ui/input"
 import { Button } from "../ui/button"
 import { useState } from "react"
 
-interface NewJournalCoverProps {
-  setJournals: React.Dispatch<React.SetStateAction<JournalCoverProps[]>>
-}
 interface CreateJournalCoverDto {
   userId: number
   journalName: string
 }
 
-export default function NewJournalCover({ setJournals }: NewJournalCoverProps) {
+export default function NewJournalCover({
+  setJournals,
+}: {
+  setJournals: React.Dispatch<React.SetStateAction<JournalCover[]>>
+}) {
   const [open, setOpen] = useState<boolean>(false)
   const [newJournal, setNewJournal] = useState<CreateJournalCoverDto>({
     userId: parseInt(localStorage.getItem("id") ?? "-1", 10),

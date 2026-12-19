@@ -8,11 +8,11 @@ export interface JournalCover {
   journalName: string
 }
 export type JournalCoverProps = JournalCover & {
-  setJournals: React.Dispatch<React.SetStateAction<JournalCoverProps[]>>
+  setJournals: React.Dispatch<React.SetStateAction<JournalCover[]>>
 }
 
 export default function JournalList() {
-  const [journals, setJournals] = useState<JournalCoverProps[]>([])
+  const [journals, setJournals] = useState<JournalCover[]>([])
 
   useEffect(() => {
     fetch(`http://localhost:5219/journal/${localStorage.getItem("id")}`)
