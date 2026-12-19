@@ -3,9 +3,10 @@ import { EditorContent, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import { TrashIcon } from "lucide-react"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
-import { useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
 
 type MoodOption = { level: number; colour: string }
+type SaveStatus = "saved" | "saving" | "unsaved" | "error"
 
 const moodOptions: MoodOption[] = [
   { level: 0, colour: "white" },
@@ -27,6 +28,9 @@ export default function JournalPage({
   mood,
   checklist,
 }: JournalContentProps) {
+  const [status, setStatus] = useState<SaveStatus>("saved")
+  const isFirstRender = useRef(true)
+
   const editor = useEditor({
     extensions: [StarterKit],
     content: body,
@@ -46,6 +50,12 @@ export default function JournalPage({
   })
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+
+    setStatus("unsaved")
     const timer = setTimeout(() => {
       fetch(
         `http://localhost:5219/journal/${journalID}/pages/${journalPageID}`,
@@ -63,7 +73,11 @@ export default function JournalPage({
             checklist: checklist,
           }),
         }
-      )
+      ).then((response) => {
+        if (response.ok) {
+          setStatus("saved")
+        }
+      })
     }, 1500)
 
     return () => clearTimeout(timer)
@@ -112,6 +126,7 @@ export default function JournalPage({
   return (
     <>
       <div className="mt-10 mb-10 h-auto w-auto rounded-sm p-3 drop-shadow-xl/25">
+        <div className="mb-1 w-fit rounded-sm bg-gray-100 px-1">{status}</div>
         <div className="flex flex-col">
           <div className="journal-header">
             <div className="headers">
