@@ -90,7 +90,7 @@ export default function Navbar() {
     // return if theres any easy to check errors
     if (!Object.values(errors).every((value) => value === "")) return
 
-    fetch("http://localhost:5219/user/signup", {
+    fetch(`${API_URL}/user/signup`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
