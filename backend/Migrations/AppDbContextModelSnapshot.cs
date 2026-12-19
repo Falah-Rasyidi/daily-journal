@@ -3,6 +3,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using backend.Data;
 
 #nullable disable
@@ -15,28 +16,34 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215073745_JournalPageAddMood";
+    public override string LastMigrationId => "20261219204556_UpdateAll";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
+        modelBuilder
+            .HasAnnotation("ProductVersion", "11.0.1")
+            .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+        NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
         modelBuilder.Entity("backend.Models.ChecklistItem", b =>
             {
-                b.Property<int>("ChecklistItemID")
+                var checklistItemID = b.Property<int>("ChecklistItemID")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(checklistItemID);
 
                 b.Property<bool>("Checked")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("boolean");
 
                 b.Property<int>("JournalPageID")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Text")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("ChecklistItemID");
 
@@ -47,16 +54,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("backend.Models.Journal", b =>
             {
-                b.Property<int>("JournalID")
+                var journalID = b.Property<int>("JournalID")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(journalID);
 
                 b.Property<string>("JournalName")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<int>("UserID")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.HasKey("JournalID");
 
@@ -67,26 +76,28 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("backend.Models.JournalPage", b =>
             {
-                b.Property<int>("JournalPageID")
+                var journalPageID = b.Property<int>("JournalPageID")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(journalPageID);
 
                 b.Property<string>("Body")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<DateTime>("Date")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<int>("JournalID")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<int>("Mood")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Title")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("JournalPageID");
 
@@ -97,12 +108,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("backend.Models.JournalPassword", b =>
             {
-                b.Property<int>("JournalPasswordID")
+                var journalPasswordID = b.Property<int>("JournalPasswordID")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(journalPasswordID);
 
                 b.Property<int>("JournalID")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("PasswordHash")
                     .IsRequired()
@@ -119,9 +132,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("backend.Models.User", b =>
             {
-                b.Property<int>("UserID")
+                var userID = b.Property<int>("UserID")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(userID);
 
                 b.Property<string>("PasswordHash")
                     .IsRequired()
@@ -130,7 +145,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Username")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("UserID");
 
