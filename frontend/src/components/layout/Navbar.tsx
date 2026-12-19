@@ -102,7 +102,7 @@ export default function Navbar() {
       switch (response.status) {
         case 200:
           localStorage.setItem("id", data.id)
-          window.location.replace("http://localhost:5173/list")
+          window.location.replace(`${API_URL}/list`)
           break
         case 409:
           setErrors({ ...errors, username: data.message })
