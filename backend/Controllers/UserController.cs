@@ -54,5 +54,11 @@ namespace backend.Controllers
 
             return Ok(new { id = newUser.UserID });
         }
+
+        [HttpGet]
+        public IActionResult Test()
+        {
+            return Ok(new { message = "hello world" });
+        }
     }
 }
