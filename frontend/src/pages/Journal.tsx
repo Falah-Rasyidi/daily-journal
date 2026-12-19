@@ -3,6 +3,7 @@ import JournalMoodTracker from "@/components/journals/JournalMoodTracker"
 import JournalPage from "@/components/journals/JournalPage"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { getDates } from "@/lib/utils"
 import { ArrowBigLeft } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router"
@@ -36,8 +37,7 @@ export type JournalContentProps = JournalPage & {
 
 export default function Journal() {
   const { id } = useParams<{ id: string }>()
-  const [dates, setDates] = useState<Activity[]>([])
-  const datesRef = useRef(dates)
+  const [dates, setDates] = useState<Activity[]>(getDates(2026))
   const [journalPages, setJournalPages] = useState<JournalPage[]>([])
   const journalPagesRef = useRef(journalPages)
 
@@ -55,22 +55,9 @@ export default function Journal() {
 
         setJournalPages(pages)
       })
-
-    return () => {
-      fetch(`http://localhost:5219/journal/${id}/pages`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(journalPagesRef.current),
-      })
-    }
   }, [])
   useEffect(() => {
     journalPagesRef.current = journalPages
-
-    // create and populate dates array
-    var emptyDates = getDates(2026)
 
     // lookup map for retrieved moods
     const backendLookup = new Map(
@@ -81,8 +68,8 @@ export default function Journal() {
     )
 
     // merge dates
-    setDates(
-      emptyDates.map((day) => ({
+    setDates((prev) =>
+      prev.map((day) => ({
         ...day,
         level: backendLookup.get(day.date) ?? day.level,
       }))
@@ -107,24 +94,6 @@ export default function Journal() {
           },
         ])
       })
-  }
-  function getDates(year: number) {
-    const dates = []
-    // Start at Jan 1 in UTC
-    const current = new Date(Date.UTC(year, 0, 1))
-
-    while (current.getUTCFullYear() === year) {
-      // toISOString() returns "YYYY-MM-DDTHH:mm:ss.sssZ"
-      dates.push({
-        date: current.toISOString().slice(0, 10),
-        count: 0,
-        level: 0,
-      })
-
-      current.setUTCDate(current.getUTCDate() + 1)
-    }
-
-    return dates
   }
 
   return (
