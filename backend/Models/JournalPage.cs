@@ -8,11 +8,10 @@ namespace backend.Models
 
         public string Title { get; set; } = string.Empty;
 
-        public DateTime Date { get; set; } = DateTime.Now;
+        public DateTime Date { get; set; } = DateTime.UtcNow;
 
         public string Body { get; set; } = string.Empty;
 
-        [Range(0, 5)]
         public int Mood { get; set; } = 0;
 
         // Navigation properties

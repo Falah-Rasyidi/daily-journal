@@ -2,8 +2,8 @@
 {
     public class Journal
     {
-        public int JournalID { get; set; }
-        public string JournalName { get; set; }
+        public int JournalID { get; set; } = 0;
+        public string JournalName { get; set; } = string.Empty;
 
         // Navigation properties
         public int UserID { get; set; }
