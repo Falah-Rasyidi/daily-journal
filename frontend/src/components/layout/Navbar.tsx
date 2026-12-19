@@ -63,7 +63,7 @@ export default function Navbar() {
       switch (response.status) {
         case 200:
           localStorage.setItem("id", data.id)
-          window.location.replace(`${API_URL}/list`)
+          window.location.replace("https://frdailyjournal.com/list")
           break
         case 404:
           setErrors({ ...errors, username: data.message })
@@ -102,7 +102,7 @@ export default function Navbar() {
       switch (response.status) {
         case 200:
           localStorage.setItem("id", data.id)
-          window.location.replace(`${API_URL}/list`)
+          window.location.replace("https://frdailyjournal.com/list")
           break
         case 409:
           setErrors({ ...errors, username: data.message })
