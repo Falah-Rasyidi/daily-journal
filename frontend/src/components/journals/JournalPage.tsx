@@ -44,20 +44,25 @@ export default function JournalPage({
   })
 
   function deleteJournalPage() {
-    fetch(`http://localhost:5219/journal/${journalID}/pages/${journalPageID}`, {
-      method: "DELETE",
-    }).then((response) => {
-      switch (response.status) {
-        case 200:
-          setJournalPages((prev) =>
-            prev.filter((page) => page.journalPageID !== journalPageID)
-          )
-          break
-        case 422: // Can't delete last entry
-          alert("Cannot delete last entry")
-          break
-      }
-    })
+    if (confirm("Would you like to delete this entry?")) {
+      fetch(
+        `http://localhost:5219/journal/${journalID}/pages/${journalPageID}`,
+        {
+          method: "DELETE",
+        }
+      ).then((response) => {
+        switch (response.status) {
+          case 200:
+            setJournalPages((prev) =>
+              prev.filter((page) => page.journalPageID !== journalPageID)
+            )
+            break
+          case 422: // Can't delete last entry
+            alert("Cannot delete last entry")
+            break
+        }
+      })
+    }
   }
 
   function handleMoodChange(
