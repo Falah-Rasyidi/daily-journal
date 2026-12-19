@@ -88,7 +88,7 @@ namespace backend.Controllers
                 return NotFound("Couldn't find journal");
 
             existingPage.Title = journalPagePatchDto?.Title ?? existingPage.Title;
-            existingPage.Date = journalPagePatchDto?.Date ?? existingPage.Date;
+            existingPage.Date = journalPagePatchDto?.Date.ToUniversalTime() ?? existingPage.Date.ToUniversalTime();
             existingPage.Body = journalPagePatchDto?.Body ?? existingPage.Body;
             existingPage.Mood = journalPagePatchDto?.Mood ?? existingPage.Mood;
 
