@@ -38,6 +38,13 @@ export default function JournalMoodTracker({ dates }: { dates: Activity[] }) {
                 "#FF0AAD",
               ],
             }}
+            tooltips={{
+              activity: {
+                text: ({ date }) =>
+                  `${new Date(date).toLocaleDateString("en-GB")}`,
+                hoverRestMs: 100,
+              },
+            }}
             weekStart={1}
           />
         </DialogContent>
