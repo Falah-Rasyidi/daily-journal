@@ -3,8 +3,9 @@ import JournalMoodTracker from "@/components/journals/JournalMoodTracker"
 import JournalPage from "@/components/journals/JournalPage"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ArrowBigLeft } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { useParams } from "react-router"
+import { Link, useParams } from "react-router"
 
 export type JournalPage = {
   journalPageID: number
@@ -128,6 +129,11 @@ export default function Journal() {
 
   return (
     <>
+      <Link to="/">
+        <div className="fixed top-3 left-3 rounded-md bg-white p-3 duration-100 ease-in-out hover:bg-gray-400">
+          <ArrowBigLeft />
+        </div>
+      </Link>
       <div className="flex items-start justify-center gap-3 bg-[url('assets/wood-repeat.jpg')] bg-size-[875px_875px]">
         <Tabs className="flex" orientation="vertical">
           <div className="sticky top-50 h-[15cm] w-[6cm] scrollbar-thin overflow-scroll overflow-x-hidden rounded-l-md bg-white p-2 drop-shadow-xl">

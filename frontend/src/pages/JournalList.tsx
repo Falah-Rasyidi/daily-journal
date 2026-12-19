@@ -1,6 +1,7 @@
 import NewJournalCover from "@/components/journals/NewJournalCover"
 import JournalCover from "../components/journals/JournalCover"
 import { useEffect, useState } from "react"
+import Navbar from "@/components/layout/Navbar"
 
 export interface JournalCover {
   journalID: number
@@ -25,6 +26,7 @@ export default function JournalList() {
 
   return (
     <>
+      <Navbar />
       <div className="mb-9 flex flex-wrap items-start justify-start gap-5 p-10">
         {journals.map((journal) => (
           <JournalCover {...journal} setJournals={setJournals} />
