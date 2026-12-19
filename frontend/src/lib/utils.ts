@@ -1,5 +1,7 @@
 export { cn } from "cn"
 
+export const API_URL = import.meta.env.VITE_API_BASE_URL
+
 export function getDates(year: number) {
   const dates = []
   // Start at Jan 1 in UTC

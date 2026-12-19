@@ -5,6 +5,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
 import { Label } from "../ui/label"
 import { Button } from "../ui/button"
 import type { ChecklistItem, JournalContentProps } from "@/pages/Journal"
+import { API_URL } from "@/lib/utils"
 
 export default function JournalChecklist({
   setJournalPages,
@@ -13,7 +14,7 @@ export default function JournalChecklist({
 }: JournalContentProps) {
   // Create
   function createListItem(journalPageID: number) {
-    fetch(`http://localhost:5219/pages/${journalPageID}/checklist`, {
+    fetch(`${API_URL}/pages/${journalPageID}/checklist`, {
       method: "POST",
     })
       .then((response) => response.json())
@@ -74,12 +75,9 @@ export default function JournalChecklist({
 
   // Delete
   function deleteListItem(journalPageID: number, checklistItemID: number) {
-    fetch(
-      `http://localhost:5219/pages/${journalPageID}/checklist/${checklistItemID}`,
-      {
-        method: "DELETE",
-      }
-    ).then((response) => {
+    fetch(`${API_URL}/pages/${journalPageID}/checklist/${checklistItemID}`, {
+      method: "DELETE",
+    }).then((response) => {
       if (response.ok) {
         setJournalPages((prev) =>
           prev.map((page) =>

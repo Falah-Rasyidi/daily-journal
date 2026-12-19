@@ -5,6 +5,8 @@
 
 TODO.txt
 backend/Data/daily-journal.db
+.env.development
+.env.production
 
 # Stuff
 *.local

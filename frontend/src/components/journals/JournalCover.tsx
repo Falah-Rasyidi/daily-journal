@@ -26,6 +26,7 @@ import { Label } from "../ui/label"
 import { Input } from "../ui/input"
 import { Button } from "../ui/button"
 import { useState } from "react"
+import { API_URL } from "@/lib/utils"
 
 export default function JournalCover({
   setJournals,
@@ -37,7 +38,7 @@ export default function JournalCover({
   function handleEditJournal(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     console.log("id: " + journalID + ", name: " + editedName)
-    fetch(`http://localhost:5219/journal/${journalID}`, {
+    fetch(`${API_URL}/journal/${journalID}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -59,7 +60,7 @@ export default function JournalCover({
     })
   }
   function handleDeleteJournal() {
-    fetch(`http://localhost:5219/journal/${journalID}`, {
+    fetch(`${API_URL}/journal/${journalID}`, {
       method: "DELETE",
     }).then((_) =>
       setJournals((prev) =>

@@ -4,6 +4,7 @@ import StarterKit from "@tiptap/starter-kit"
 import { TrashIcon } from "lucide-react"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
 import { useEffect, useRef, useState } from "react"
+import { API_URL } from "@/lib/utils"
 
 type MoodOption = { level: number; colour: string }
 type SaveStatus = "saved" | "saving" | "unsaved" | "error"
@@ -57,23 +58,20 @@ export default function JournalPage({
 
     setStatus("unsaved")
     const timer = setTimeout(() => {
-      fetch(
-        `http://localhost:5219/journal/${journalID}/pages/${journalPageID}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            journalPageID: journalPageID,
-            title: title,
-            date: date,
-            body: body,
-            mood: mood,
-            checklist: checklist,
-          }),
-        }
-      ).then((response) => {
+      fetch(`${API_URL}/journal/${journalID}/pages/${journalPageID}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          journalPageID: journalPageID,
+          title: title,
+          date: date,
+          body: body,
+          mood: mood,
+          checklist: checklist,
+        }),
+      }).then((response) => {
         if (response.ok) {
           setStatus("saved")
         }
@@ -85,12 +83,9 @@ export default function JournalPage({
 
   function deleteJournalPage() {
     if (confirm("Would you like to delete this entry?")) {
-      fetch(
-        `http://localhost:5219/journal/${journalID}/pages/${journalPageID}`,
-        {
-          method: "DELETE",
-        }
-      ).then((response) => {
+      fetch(`${API_URL}/journal/${journalID}/pages/${journalPageID}`, {
+        method: "DELETE",
+      }).then((response) => {
         switch (response.status) {
           case 200:
             setJournalPages((prev) =>

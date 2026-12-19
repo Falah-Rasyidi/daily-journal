@@ -3,7 +3,7 @@ import JournalMoodTracker from "@/components/journals/JournalMoodTracker"
 import JournalPage from "@/components/journals/JournalPage"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { getDates } from "@/lib/utils"
+import { API_URL, getDates } from "@/lib/utils"
 import { ArrowBigLeft } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router"
@@ -43,7 +43,7 @@ export default function Journal() {
 
   useEffect(() => {
     // fetch all this journal's pages
-    fetch(`http://localhost:5219/journal/${id}/pages`)
+    fetch(`${API_URL}/journal/${id}/pages`)
       .then((response) => response.json())
       .then((data) => {
         // Check if there's any pages. If not, create one
@@ -77,7 +77,7 @@ export default function Journal() {
   }, [journalPages])
 
   function createJournalPage() {
-    fetch(`http://localhost:5219/journal/${id}/pages`, {
+    fetch(`${API_URL}/journal/${id}/pages`, {
       method: "POST",
     })
       .then((response) => response.json())

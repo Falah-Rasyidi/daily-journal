@@ -13,6 +13,7 @@ import {
 import { Field, FieldDescription, FieldGroup } from "../ui/field"
 import { Label } from "../ui/label"
 import { Input } from "../ui/input"
+import { API_URL } from "@/lib/utils"
 
 interface Login {
   username: string
@@ -50,7 +51,7 @@ export default function Navbar() {
     // return if theres any easy to check errors
     if (!Object.values(errors).every((value) => value === "")) return
 
-    fetch("http://localhost:5219/user/login", {
+    fetch(`${API_URL}/user/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -62,7 +63,7 @@ export default function Navbar() {
       switch (response.status) {
         case 200:
           localStorage.setItem("id", data.id)
-          window.location.replace("http://localhost:5173/list")
+          window.location.replace(`${API_URL}/list`)
           break
         case 404:
           setErrors({ ...errors, username: data.message })

@@ -2,6 +2,7 @@ import NewJournalCover from "@/components/journals/NewJournalCover"
 import JournalCover from "../components/journals/JournalCover"
 import { useEffect, useState } from "react"
 import Navbar from "@/components/layout/Navbar"
+import { API_URL } from "@/lib/utils"
 
 export interface JournalCover {
   journalID: number
@@ -15,7 +16,7 @@ export default function JournalList() {
   const [journals, setJournals] = useState<JournalCover[]>([])
 
   useEffect(() => {
-    fetch(`http://localhost:5219/journal/${localStorage.getItem("id")}`)
+    fetch(`${API_URL}/journal/${localStorage.getItem("id")}`)
       .then((response) => response.json())
       .then((data) => {
         setJournals(data)

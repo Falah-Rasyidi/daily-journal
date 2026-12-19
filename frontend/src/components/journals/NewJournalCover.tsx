@@ -12,6 +12,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from "../ui/field"
 import { Input } from "../ui/input"
 import { Button } from "../ui/button"
 import { useState } from "react"
+import { API_URL } from "@/lib/utils"
 
 interface CreateJournalCoverDto {
   userId: number
@@ -46,7 +47,7 @@ export default function NewJournalCover({
     // stop if any easy to check errors are present
     if (!Object.values(errors).every((value) => value === "")) return
 
-    fetch("http://localhost:5219/journal", {
+    fetch(`${API_URL}/journal`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
