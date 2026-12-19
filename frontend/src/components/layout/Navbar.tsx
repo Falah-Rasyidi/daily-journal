@@ -62,7 +62,7 @@ export default function Navbar() {
       switch (response.status) {
         case 200:
           localStorage.setItem("id", data.id)
-          window.location.reload()
+          window.location.replace("http://localhost:5173/list")
           break
         case 404:
           setErrors({ ...errors, username: data.message })
@@ -101,7 +101,7 @@ export default function Navbar() {
       switch (response.status) {
         case 200:
           localStorage.setItem("id", data.id)
-          window.location.reload()
+          window.location.replace("http://localhost:5173/list")
           break
         case 409:
           setErrors({ ...errors, username: data.message })
@@ -133,7 +133,7 @@ export default function Navbar() {
                 <DialogTrigger
                   render={<Button variant="outline">Login</Button>}
                 />
-                <DialogContent>
+                <DialogContent className="w-[25%]">
                   <DialogHeader>
                     <DialogTitle>Login</DialogTitle>
                   </DialogHeader>
@@ -192,7 +192,7 @@ export default function Navbar() {
                 <DialogTrigger
                   render={<Button variant="outline">Sign-up</Button>}
                 />
-                <DialogContent>
+                <DialogContent className="w-[25%]">
                   <DialogHeader>
                     <DialogTitle>Sign-up</DialogTitle>
                   </DialogHeader>

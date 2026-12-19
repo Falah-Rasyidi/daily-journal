@@ -98,7 +98,7 @@ export default function Journal() {
 
   return (
     <>
-      <Link to="/">
+      <Link to="/list">
         <div className="fixed top-3 left-3 rounded-md bg-white p-3 duration-100 ease-in-out hover:bg-gray-400">
           <ArrowBigLeft />
         </div>

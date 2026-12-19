@@ -15,13 +15,11 @@ export default function JournalList() {
   const [journals, setJournals] = useState<JournalCoverProps[]>([])
 
   useEffect(() => {
-    if (localStorage.getItem("id")) {
-      fetch(`http://localhost:5219/journal/${localStorage.getItem("id")}`)
-        .then((response) => response.json())
-        .then((data) => {
-          setJournals(data)
-        })
-    }
+    fetch(`http://localhost:5219/journal/${localStorage.getItem("id")}`)
+      .then((response) => response.json())
+      .then((data) => {
+        setJournals(data)
+      })
   }, [])
 
   return (
