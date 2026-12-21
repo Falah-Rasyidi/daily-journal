@@ -22,7 +22,8 @@ namespace backend.Controllers
                 journalsList.Add(new JournalReadDto
                 {
                     JournalID = journal.JournalID,
-                    JournalName = journal.JournalName
+                    JournalName = journal.JournalName,
+                    Year = journal.Year
                 });
             }
 
@@ -40,8 +41,9 @@ namespace backend.Controllers
 
             var newJournal = new Journal
             {
+                UserID = journalCreateDto.UserID,
                 JournalName = journalCreateDto.JournalName,
-                UserID = journalCreateDto.UserID
+                Year = journalCreateDto.Year
             };
 
             context.Journal.Add(newJournal);
