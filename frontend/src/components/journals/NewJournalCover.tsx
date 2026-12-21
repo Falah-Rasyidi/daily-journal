@@ -16,6 +16,7 @@ import { useState } from "react"
 interface CreateJournalCoverDto {
   userId: number
   journalName: string
+  year: number
 }
 
 export default function NewJournalCover({
@@ -27,21 +28,38 @@ export default function NewJournalCover({
   const [newJournal, setNewJournal] = useState<CreateJournalCoverDto>({
     userId: parseInt(localStorage.getItem("id") ?? "-1", 10),
     journalName: "",
+    year: new Date().getFullYear(),
   })
   const [errors, setErrors] = useState({
     journalName: "",
+    year: "",
   })
 
   function handleOnSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
 
-    // easy to check errors
+    // journal name errors
     if (newJournal.journalName.trim().length === 0)
-      setErrors({ journalName: "Please input a journal name" })
-    if (newJournal.journalName.length > 16)
-      setErrors({
+      setErrors((prev) => ({
+        ...prev,
+        journalName: "Please input a journal name",
+      }))
+    else if (newJournal.journalName.length > 16)
+      setErrors((prev) => ({
+        ...prev,
         journalName: "Journal name cannot exceed 16 characters",
-      })
+      }))
+    else setErrors((prev) => ({ ...prev, journalName: "" }))
+
+    // year errors
+    if (!Number.isFinite(newJournal.year))
+      setErrors((prev) => ({ ...prev, year: "Journal year must be a number" }))
+    else if (newJournal.year < 1900 || newJournal.year > 2100)
+      setErrors((prev) => ({
+        ...prev,
+        year: "Journal year must be between 1900 and 2100",
+      }))
+    else setErrors((prev) => ({ ...prev, year: "" }))
 
     // stop if any easy to check errors are present
     if (!Object.values(errors).every((value) => value === "")) return
@@ -60,15 +78,15 @@ export default function NewJournalCover({
           setJournals((prev) => [
             ...prev,
             {
-              userID: Number(localStorage.getItem("id")),
               journalID: parseInt(data.id),
               journalName: newJournal.journalName,
+              year: newJournal.year,
             },
           ])
           setOpen(false)
           break
         case 404:
-          setErrors({ journalName: data.message })
+          setErrors((prev) => ({ ...prev, journalName: data.message }))
           break
       }
     })
@@ -91,8 +109,7 @@ export default function NewJournalCover({
               <Field>
                 <FieldLabel htmlFor="journal-name">Journal Name</FieldLabel>
                 <Input
-                  id="journal-nam"
-                  name="name"
+                  id="journal-name"
                   value={newJournal.journalName}
                   onChange={(e) =>
                     setNewJournal({
@@ -104,6 +121,27 @@ export default function NewJournalCover({
                 />
                 {errors.journalName && (
                   <FieldDescription>{errors.journalName}</FieldDescription>
+                )}
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="journal-year">Year</FieldLabel>
+                <Input
+                  id="journal-year"
+                  type="number"
+                  value={newJournal.year}
+                  onChange={(e) =>
+                    setNewJournal({
+                      ...newJournal,
+                      year: parseInt(e.target.value),
+                    })
+                  }
+                  min="1900"
+                  max="2100"
+                  step="1"
+                  placeholder="YYYY"
+                />
+                {errors.year && (
+                  <FieldDescription>{errors.year}</FieldDescription>
                 )}
               </Field>
             </FieldGroup>

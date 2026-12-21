@@ -31,6 +31,7 @@ export default function JournalCover({
   setJournals,
   journalID,
   journalName,
+  year,
 }: JournalCoverProps) {
   const [editedName, setEditedName] = useState<string>(journalName)
 
@@ -71,7 +72,11 @@ export default function JournalCover({
   return (
     <>
       <div className="journal-buttons flex">
-        <Link key={journalID} to={`/journal/${journalID}`}>
+        <Link
+          key={journalID}
+          to={`/journal/${journalID}`}
+          state={{ year: year }}
+        >
           <div className="book">
             <div
               className="book-cover"

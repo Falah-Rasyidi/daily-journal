@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar"
 export interface JournalCover {
   journalID: number
   journalName: string
+  year: number
 }
 export type JournalCoverProps = JournalCover & {
   setJournals: React.Dispatch<React.SetStateAction<JournalCover[]>>
@@ -19,6 +20,7 @@ export default function JournalList() {
       .then((response) => response.json())
       .then((data) => {
         setJournals(data)
+        console.log(data)
       })
   }, [])
 

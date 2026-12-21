@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { getDates } from "@/lib/utils"
 import { ArrowBigLeft } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { Link, useParams } from "react-router"
+import { Link, useLocation, useParams } from "react-router"
 
 export type JournalPage = {
   journalPageID: number
@@ -31,13 +31,17 @@ export type Activity = {
 
 export type JournalContentProps = JournalPage & {
   journalID: number
+  year: string
   setJournalPages: React.Dispatch<React.SetStateAction<JournalPage[]>>
   setDates: React.Dispatch<React.SetStateAction<Activity[]>>
 }
 
 export default function Journal() {
+  const location = useLocation()
+  const state = location.state
+
   const { id } = useParams<{ id: string }>()
-  const [dates, setDates] = useState<Activity[]>(getDates(2026))
+  const [dates, setDates] = useState<Activity[]>(getDates(parseInt(state.year)))
   const [journalPages, setJournalPages] = useState<JournalPage[]>([])
   const journalPagesRef = useRef(journalPages)
 
@@ -87,7 +91,7 @@ export default function Journal() {
           {
             journalPageID: data.id,
             title: "",
-            date: new Date().toLocaleDateString("en-CA"),
+            date: new Date(state.year, 0, 1).toLocaleDateString("en-CA"),
             body: "",
             checklist: [],
             mood: 0,
@@ -128,12 +132,14 @@ export default function Journal() {
               <div className="flex gap-3">
                 <JournalPage
                   journalID={Number(id)}
+                  year={state.year}
                   setJournalPages={setJournalPages}
                   setDates={setDates}
                   {...page}
                 />
                 <JournalChecklist
                   journalID={Number(id)}
+                  year={state.year}
                   setJournalPages={setJournalPages}
                   setDates={setDates}
                   {...page}
