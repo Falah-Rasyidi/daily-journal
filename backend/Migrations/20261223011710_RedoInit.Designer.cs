@@ -12,8 +12,8 @@ using backend.Data;
 namespace backend.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261219220519_AllUpdate")]
-partial class _20261219220519_AllUpdate
+[Migration("20261223011710_RedoInit")]
+partial class _20261223011710_RedoInit
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -63,6 +63,9 @@ partial class _20261219220519_AllUpdate
                     .HasColumnType("text");
 
                 b.Property<int>("UserID")
+                    .HasColumnType("integer");
+
+                b.Property<int>("Year")
                     .HasColumnType("integer");
 
                 b.HasKey("JournalID");

@@ -4,9 +4,8 @@
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS base
 USER $APP_UID
 WORKDIR /app
-
-ENV ASPNETCORE_HTTP_PORTS=10000
-EXPOSE 10000
+EXPOSE 8080
+EXPOSE 8081
 
 
 # This stage is used to build the service project

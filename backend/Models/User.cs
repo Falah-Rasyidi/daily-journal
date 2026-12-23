@@ -6,7 +6,6 @@ namespace backend.Models
     public class User
     {
         public int UserID { get; set; } = 0;
-
         public string Username { get; set; } = string.Empty;
 
         [Column(TypeName = "char(94)")]
