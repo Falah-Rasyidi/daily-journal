@@ -40,6 +40,7 @@ export default function Navbar() {
 
   function handleLogin(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
+    setErrors({ ...errors, username: "", password: "" })
 
     // easy to check errors
     if (login.username.trim().length === 0)
@@ -62,7 +63,7 @@ export default function Navbar() {
       switch (response.status) {
         case 200:
           localStorage.setItem("id", data.id)
-          window.location.replace("http://localhost:5173/list")
+          window.location.replace("http://localhost:5173/")
           break
         case 404:
           setErrors({ ...errors, username: data.message })
@@ -75,6 +76,7 @@ export default function Navbar() {
   }
   function handleSignup(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
+    setErrors({ ...errors, username: "", password: "", confirmPassword: "" })
 
     // easy to check errors
     if (signup.username.trim().length === 0)
@@ -101,7 +103,7 @@ export default function Navbar() {
       switch (response.status) {
         case 200:
           localStorage.setItem("id", data.id)
-          window.location.replace("http://localhost:5173/list")
+          window.location.reload()
           break
         case 409:
           setErrors({ ...errors, username: data.message })
@@ -122,7 +124,7 @@ export default function Navbar() {
               variant="outline"
               onClick={() => {
                 localStorage.clear()
-                window.location.reload()
+                window.location.replace("http://localhost:5173/")
               }}
             >
               Logout
