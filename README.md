@@ -19,7 +19,7 @@ This is an opinionated take on a daily journal, designed to make the habit of jo
 - Shadcn/UI
 - Node.js
 - Entity Framework Core
-- C# Web API
+- ASP.NET Web API
 - PostgreSQL (Hosted on Neon)
 
 ## Getting Started
