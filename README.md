@@ -1,6 +1,6 @@
 # Daily Journal
 
-**NOTE:** This project doesn't have much security. Please do not input sensitive information into it.
+**NOTE:** This project doesn't have much security. Please do not input sensitive information into it. Also the database takes a while to start up after periods of inactivity so operations like sign-up/sign-in may take a while the first time.
 
 ## About The Project
 
