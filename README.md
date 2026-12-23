@@ -32,8 +32,9 @@ Check out the website [here](https://frdailyjournal.onrender.com). FYI there isn
 
 1. Ensure you have Node.js and .NET 11 installed
 2. Clone the repository
-3. Run `npm install` then `npm run dev` in the frontend directory
-4. Run `dotnet run` in the backend directory
+3. Create an SQLite database called `daily-journal` in the 'Data' directory
+4. Run `npm install` then `npm run dev` in the frontend directory
+5. Run `dotnet run` in the backend directory
 
 ## Usage
 
