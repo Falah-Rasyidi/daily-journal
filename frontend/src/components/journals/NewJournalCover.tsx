@@ -94,66 +94,88 @@ export default function NewJournalCover({
 
   return (
     <>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <form id="createJournal" onSubmit={(e) => handleOnSubmit(e)}>
-          <DialogTrigger>
-            <div className="flex h-[148mm] w-[105mm] items-center justify-center bg-white text-7xl">
-              +
-            </div>
-          </DialogTrigger>
+      {localStorage.getItem("id") ? (
+        <Dialog open={open} onOpenChange={setOpen}>
+          <form id="createJournal" onSubmit={(e) => handleOnSubmit(e)}>
+            <DialogTrigger
+              render={
+                <div className="flex h-[148mm] w-[105mm] items-center justify-center bg-white text-7xl">
+                  +
+                </div>
+              }
+            />
+            <DialogContent className="sm:max-w-sm">
+              <DialogHeader>
+                <DialogTitle>Create a New Journal</DialogTitle>
+              </DialogHeader>
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="journal-name">Journal Name</FieldLabel>
+                  <Input
+                    id="journal-name"
+                    value={newJournal.journalName}
+                    onChange={(e) =>
+                      setNewJournal({
+                        ...newJournal,
+                        journalName: e.target.value,
+                      })
+                    }
+                    {...(errors.journalName && { "aria-invalid": true })}
+                  />
+                  {errors.journalName && (
+                    <FieldDescription>{errors.journalName}</FieldDescription>
+                  )}
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="journal-year">Year</FieldLabel>
+                  <Input
+                    id="journal-year"
+                    type="number"
+                    value={newJournal.year}
+                    onChange={(e) =>
+                      setNewJournal({
+                        ...newJournal,
+                        year: parseInt(e.target.value),
+                      })
+                    }
+                    min="1900"
+                    max="2100"
+                    step="1"
+                    placeholder="YYYY"
+                  />
+                  {errors.year && (
+                    <FieldDescription>{errors.year}</FieldDescription>
+                  )}
+                </Field>
+              </FieldGroup>
+              <DialogFooter>
+                <DialogClose
+                  render={<Button variant="outline">Cancel</Button>}
+                />
+                <Button type="submit" form="createJournal">
+                  Create
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </form>
+        </Dialog>
+      ) : (
+        <Dialog>
+          <DialogTrigger
+            render={
+              <div className="flex h-[148mm] w-[105mm] items-center justify-center bg-white text-7xl">
+                +
+              </div>
+            }
+          />
           <DialogContent className="sm:max-w-sm">
             <DialogHeader>
-              <DialogTitle>Create a New Journal</DialogTitle>
+              <DialogTitle>Create Account or Sign-in</DialogTitle>
             </DialogHeader>
-            <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="journal-name">Journal Name</FieldLabel>
-                <Input
-                  id="journal-name"
-                  value={newJournal.journalName}
-                  onChange={(e) =>
-                    setNewJournal({
-                      ...newJournal,
-                      journalName: e.target.value,
-                    })
-                  }
-                  {...(errors.journalName && { "aria-invalid": true })}
-                />
-                {errors.journalName && (
-                  <FieldDescription>{errors.journalName}</FieldDescription>
-                )}
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="journal-year">Year</FieldLabel>
-                <Input
-                  id="journal-year"
-                  type="number"
-                  value={newJournal.year}
-                  onChange={(e) =>
-                    setNewJournal({
-                      ...newJournal,
-                      year: parseInt(e.target.value),
-                    })
-                  }
-                  min="1900"
-                  max="2100"
-                  step="1"
-                  placeholder="YYYY"
-                />
-                {errors.year && (
-                  <FieldDescription>{errors.year}</FieldDescription>
-                )}
-              </Field>
-            </FieldGroup>
-            <DialogFooter>
-              <DialogClose render={<Button variant="outline">Cancel</Button>} />
-              <Button type="submit" form="createJournal">
-                Create
-              </Button>
-            </DialogFooter>
+            Please create an account or sign-in to access your journals
           </DialogContent>
-        </form>
-      </Dialog>
+        </Dialog>
+      )}
     </>
   )
 }

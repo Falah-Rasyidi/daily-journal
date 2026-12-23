@@ -91,7 +91,7 @@ export default function Journal() {
           {
             journalPageID: data.id,
             title: "",
-            date: new Date(state.year, 0, 1).toLocaleDateString("en-CA"),
+            date: new Date().toLocaleDateString("en-CA"),
             body: "",
             checklist: [],
             mood: 0,
@@ -102,7 +102,7 @@ export default function Journal() {
 
   return (
     <>
-      <Link to="/list">
+      <Link to="/">
         <div className="fixed top-3 left-3 rounded-md bg-white p-3 duration-100 ease-in-out hover:bg-gray-400">
           <ArrowBigLeft />
         </div>
