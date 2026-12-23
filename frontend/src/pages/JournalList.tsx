@@ -18,7 +18,7 @@ export default function JournalList() {
 
   useEffect(() => {
     if (localStorage.getItem("id")) {
-      fetch(`http://localhost:5219/journal/${localStorage.getItem("id")}`)
+      fetch(`${API_URL}/journal/${localStorage.getItem("id")}`)
         .then((response) => response.json())
         .then((data) => {
           setJournals(data)

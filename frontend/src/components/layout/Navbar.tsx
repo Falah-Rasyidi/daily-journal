@@ -125,7 +125,7 @@ export default function Navbar() {
               variant="outline"
               onClick={() => {
                 localStorage.clear()
-                window.location.replace("http://localhost:5173/")
+                window.location.replace("https://frdailyjournal.onrender.com/")
               }}
             >
               Logout
