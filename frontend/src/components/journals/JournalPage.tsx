@@ -20,6 +20,7 @@ const moodOptions: MoodOption[] = [
 
 export default function JournalPage({
   journalID,
+  year,
   setJournalPages,
   setDates,
   journalPageID,
@@ -81,6 +82,44 @@ export default function JournalPage({
     return () => clearTimeout(timer)
   }, [title, date, body, mood, checklist])
 
+  function handleMoodChange(
+    e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
+  ) {
+    setJournalPages((prev) =>
+      prev.map((page) =>
+        page.journalPageID === journalPageID
+          ? { ...page, mood: parseInt(e.target.value) }
+          : page
+      )
+    )
+
+    setDates((prev) =>
+      prev.map((day) =>
+        day.date === date ? { ...day, mood: parseInt(e.target.value) } : day
+      )
+    )
+  }
+
+  function handleDateChange(
+    e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
+  ) {
+    const changedDate = Date.parse(e.target.value)
+    const targetYear = Date.parse(year)
+
+    // ensure year is in bounds
+    if (changedDate >= Date.parse(year + 1)) {
+    } else if (changedDate < targetYear) {
+    } else {
+      setJournalPages((prev) =>
+        prev.map((page) =>
+          page.journalPageID === journalPageID
+            ? { ...page, date: e.target.value }
+            : page
+        )
+      )
+    }
+  }
+
   function deleteJournalPage() {
     if (confirm("Would you like to delete this entry?")) {
       fetch(`${API_URL}/journal/${journalID}/pages/${journalPageID}`, {
@@ -98,24 +137,6 @@ export default function JournalPage({
         }
       })
     }
-  }
-
-  function handleMoodChange(
-    e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-  ) {
-    setJournalPages((prev) =>
-      prev.map((page) =>
-        page.journalPageID === journalPageID
-          ? { ...page, mood: parseInt(e.target.value) }
-          : page
-      )
-    )
-
-    setDates((prev) =>
-      prev.map((day) =>
-        day.date === date ? { ...day, mood: parseInt(e.target.value) } : day
-      )
-    )
   }
 
   return (
@@ -208,15 +229,7 @@ export default function JournalPage({
                 <input
                   type="date"
                   value={date.split("T")[0]}
-                  onChange={(e) =>
-                    setJournalPages((prev) =>
-                      prev.map((page) =>
-                        page.journalPageID === journalPageID
-                          ? { ...page, date: e.target.value }
-                          : page
-                      )
-                    )
-                  }
+                  onChange={(e) => handleDateChange(e)}
                   className="outline-none"
                 />
               </div>

@@ -1,20 +1,16 @@
 import { BrowserRouter, Route, Routes } from "react-router"
 import JournalList from "./pages/JournalList"
 import Journal from "./pages/Journal"
-import NotSignedIn from "./pages/NotSignedIn"
-import { ProtectedRoute } from "./lib/ProtectedRoute"
 
 export function App() {
   return (
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<NotSignedIn />} />
+          <Route path="/" element={<JournalList />} />
+          <Route path="/journal/:id" element={<Journal />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route path="/list" element={<JournalList />} />
-            <Route path="/journal/:id" element={<Journal />} />
-          </Route>
+          <Route path="*" element={<JournalList />} />
         </Routes>
       </BrowserRouter>
     </>
