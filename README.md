@@ -20,7 +20,7 @@ This is an opinionated take on a daily journal, designed to make the habit of jo
 - Node.js
 - Entity Framework Core
 - C# Web API
-- PostgreSQL
+- PostgreSQL (Hosted on Neon)
 
 ## Getting Started
 
